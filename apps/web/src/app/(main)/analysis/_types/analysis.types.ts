@@ -3,7 +3,7 @@ import { type DiagnosisStatus } from '@/api/analyze';
 export const SPACE_TYPES = ['아파트', '빌라', '오피스텔', '단독 주택'] as const;
 export type SpaceType = (typeof SPACE_TYPES)[number];
 
-export const REGIONS = ['서울', '수도권', '지방'] as const;
+export const REGIONS = ['서울', '수도권', '비수도권'] as const;
 export type Region = (typeof REGIONS)[number];
 
 export const BUILDING_AGES = ['10년 이하', '10~20년', '20년 이상'] as const;

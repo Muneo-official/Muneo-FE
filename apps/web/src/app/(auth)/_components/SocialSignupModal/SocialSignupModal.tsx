@@ -1,9 +1,9 @@
 'use client';
 
 import { Button, CloseRoundFill, KakaoIcon, TextField } from '@muneo/design-system';
-import Link from 'next/link';
 import { useId } from 'react';
 import { type FieldErrors, type UseFormRegister, type UseFormSetValue } from 'react-hook-form';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { formatBirthDate, formatPhoneNumber } from '@/lib/formatters/inputFormat';
 import { type SocialSignupFormValues } from '@/lib/validations/auth';
 import { AuthModalHeader } from '../AuthModalHeader';

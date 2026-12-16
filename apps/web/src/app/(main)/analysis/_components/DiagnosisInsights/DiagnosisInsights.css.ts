@@ -18,17 +18,17 @@ export const header = style({
   alignItems: 'center',
   justifyContent: 'space-between',
 });
-export const eyebrow = style({ color: vars.color.brand.primary, fontSize: '13px', fontWeight: 700 });
+export const eyebrow = style({ color: vars.color.brand.primary, fontSize: '15px', fontWeight: 700 });
 export const title = style({
   color: vars.color.neutral.n900,
-  fontSize: '22px',
+  fontSize: '24px',
   fontWeight: 700,
   lineHeight: 1.5,
   wordBreak: 'keep-all',
 });
 export const description = style({
   color: vars.color.neutral.n600,
-  fontSize: '14px',
+  fontSize: '16px',
   lineHeight: 1.7,
   wordBreak: 'keep-all',
 });
@@ -41,12 +41,12 @@ export const item = style({
   flexDirection: 'column',
   gap: '8px',
 });
-export const itemTitle = style({ fontSize: '16px', fontWeight: 600, lineHeight: 1.6, color: vars.color.neutral.n900 });
+export const itemTitle = style({ fontSize: '18px', fontWeight: 600, lineHeight: 1.6, color: vars.color.neutral.n900 });
 export const link = style({
   color: vars.color.brand.primary,
   textDecoration: 'underline',
   textUnderlineOffset: '3px',
-  fontSize: '14px',
+  fontSize: '16px',
   padding: '8px 0',
   alignSelf: 'flex-start',
 });

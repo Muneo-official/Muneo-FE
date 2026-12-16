@@ -1,7 +1,19 @@
+export interface WallpaperAreaRequest {
+  공간: string;
+  시공면: string;
+  면적_m2: number;
+}
+export interface TileDetailRequest {
+  재질: string;
+  규격: string;
+  원산지: string;
+  면적_m2: number;
+}
 interface WallpaperSubRequest {
   범위: string[];
   도배지종류: string;
   초배포함: string;
+  상세범위?: WallpaperAreaRequest[];
 }
 
 interface FlooringSubRequest {
@@ -17,6 +29,8 @@ interface BathroomSubRequest {
   방수포함: string;
   욕조샤워부스: string;
   타일등급: string;
+  시공범위?: string;
+  타일상세?: TileDetailRequest;
 }
 
 interface KitchenSubRequest {
@@ -53,7 +67,7 @@ export interface AmountRange {
 export interface EstimateLineItem {
   description: string;
   amount_range: AmountRange;
-  등장_사례_수: number;
+  등장_사례_수: number | null;
 }
 
 interface ReferenceSample {
@@ -65,7 +79,7 @@ interface ReferenceSample {
 }
 
 export interface EstimateGenerateResponse {
-  총_견적_범위: AmountRange;
+  총_견적_범위?: AmountRange;
   공종별_단가_범위: Record<string, AmountRange>;
   공종별_항목_명세: Record<string, EstimateLineItem[]>;
   보정_적용: string[];
@@ -75,6 +89,8 @@ export interface EstimateGenerateResponse {
   참고_사례: ReferenceSample[];
   검색_쿼리: string;
   데이터_부족_공종?: string[] | null;
+  현장_견적_필요?: Record<string, string>;
+  상세_산정_버전?: number;
 }
 
 /**
@@ -82,7 +98,14 @@ export interface EstimateGenerateResponse {
  */
 export type EstimateResultData = Pick<
   EstimateGenerateResponse,
-  '공종별_단가_범위' | '공종별_항목_명세' | '보정_적용' | '선택_공종' | '참고_사례_수' | '데이터_부족_공종'
+  | '공종별_단가_범위'
+  | '공종별_항목_명세'
+  | '보정_적용'
+  | '선택_공종'
+  | '참고_사례_수'
+  | '데이터_부족_공종'
+  | '현장_견적_필요'
+  | '상세_산정_버전'
 > & {
   총_견적_범위?: AmountRange;
   시공범위?: string;

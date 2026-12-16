@@ -48,7 +48,7 @@ test('피드백 저장·새로고침 복원·수정·삭제가 프록시와 API�
   expect((await request.get(endpoint)).status()).toBe(204);
   await page.reload();
   await expect(feedback.getByRole('button', { name: '의견 보내기' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: '진단 레포트', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '견적서 진단 결과', exact: true })).toBeVisible();
   await expect(page.getByText('A업체 · 25평 아파트 · 분석일 2026.05.18', { exact: true })).toBeVisible();
 });
 

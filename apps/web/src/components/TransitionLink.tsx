@@ -1,39 +1,40 @@
 'use client';
 
 import Link, { type LinkProps } from 'next/link';
-import { useRouter } from 'next/navigation';
-import { type AnchorHTMLAttributes, forwardRef } from 'react';
+import { type AnchorHTMLAttributes, createContext, forwardRef, useContext } from 'react';
+import { canAnimateNavigation, useViewTransitionRouter } from '@/hooks/useViewTransitionRouter';
 
 type TransitionLinkProps = LinkProps & AnchorHTMLAttributes<HTMLAnchorElement> & { viewTransition?: boolean };
+const TransitionPendingContext = createContext(false);
+export const useTransitionPending = () => useContext(TransitionPendingContext);
 
 export const TransitionLink = forwardRef<HTMLAnchorElement, TransitionLinkProps>(
-  ({ viewTransition, onClick, href, ...props }, ref) => {
-    const router = useRouter();
-
-    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-      onClick?.(e);
-      if (
-        !viewTransition ||
-        e.defaultPrevented ||
-        e.button !== 0 ||
-        e.metaKey ||
-        e.ctrlKey ||
-        e.shiftKey ||
-        e.altKey ||
-        props.target === '_blank' ||
-        props.download !== undefined ||
-        !('startViewTransition' in document)
-      ) {
-        return;
-      }
-      e.preventDefault();
-      document.startViewTransition(() => {
-        router.push(href as string);
-      });
-    };
-
-    return <Link ref={ref} href={href} onClick={handleClick} {...props} />;
+  ({ viewTransition = true, onNavigate, href, children, ...props }, ref) => {
+    const { push, pending } = useViewTransitionRouter();
+    return (
+      <Link
+        ref={ref}
+        href={href}
+        {...props}
+        onNavigate={(event) => {
+          let prevented = false;
+          onNavigate?.({
+            preventDefault: () => {
+              prevented = true;
+              event.preventDefault();
+            },
+          });
+          // onNavigate는 새 탭·다운로드·외부 링크 클릭에는 호출되지 않는다.
+          if (prevented || !viewTransition || typeof href !== 'string' || props.as || !canAnimateNavigation(href)) {
+            return;
+          }
+          event.preventDefault();
+          push(href, { replace: props.replace, scroll: props.scroll });
+        }}
+      >
+        <TransitionPendingContext.Provider value={pending}>{children}</TransitionPendingContext.Provider>
+      </Link>
+    );
   }
 );
-
 TransitionLink.displayName = 'TransitionLink';

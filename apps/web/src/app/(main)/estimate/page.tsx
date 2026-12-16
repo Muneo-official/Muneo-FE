@@ -1,5 +1,6 @@
 'use client';
 
+import { enterMotion } from '@muneo/design-system';
 import { useEffect } from 'react';
 import { generateEstimate } from '@/api/estimate';
 import { trackEvent } from '@/lib/analytics';
@@ -106,7 +107,9 @@ const EstimatePage = () => {
     <div className={styles.page}>
       <div className={styles.content}>
         <StepIndicator currentStep={currentStep} />
-        <StepComponent />
+        <div key={currentStep} className={enterMotion}>
+          <StepComponent />
+        </div>
       </div>
     </div>
   );

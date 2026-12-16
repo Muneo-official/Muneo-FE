@@ -252,7 +252,8 @@ const projectEstimatePreview = (
   expiresAt: string
 ) => {
   const insufficient = result.데이터_부족_공종 ?? [];
-  const evidence = (name: string) => (result.공종별_항목_명세[name] ?? []).filter((i) => i.등장_사례_수 > 0).length;
+  const evidence = (name: string) =>
+    (result.공종별_항목_명세[name] ?? []).filter((i) => (i.등장_사례_수 ?? 0) > 0).length;
   const revealed =
     result.선택_공종
       .filter((name) => result.공종별_단가_범위[name] && !insufficient.includes(name))
@@ -271,6 +272,8 @@ const projectEstimatePreview = (
       보정_적용: result.보정_적용,
       참고_사례_수: result.참고_사례_수,
       데이터_부족_공종: insufficient,
+      상세_산정_버전: result.상세_산정_버전,
+      현장_견적_필요: result.현장_견적_필요,
       공종별_단가_범위: pickOpen(result.공종별_단가_범위),
       공종별_항목_명세: pickOpen(result.공종별_항목_명세),
     },
@@ -288,6 +291,20 @@ const projectEstimatePreview = (
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   const key = `${req.method} ${url.pathname}`;
+
+  // 인증과 데이터 응답을 따로 늦춰 로그인 후 스트리밍 로딩 화면을 검증한다.
+  if (key === 'GET /api/v1/users/me' && req.headers.cookie?.includes('e2e_slow_session=1')) {
+    await delay(1800);
+  }
+  if (
+    req.method === 'GET' &&
+    req.headers.cookie?.includes('e2e_slow_data=1') &&
+    (url.pathname === '/api/v1/estimates' ||
+      url.pathname === '/api/v1/risk-detector' ||
+      url.pathname.endsWith('/result'))
+  ) {
+    await delay(2500);
+  }
 
   // 비회원 체험 계약 검증용. 실제 서비스에서는 Redis와 AI 분석을 사용한다.
   const trialMatch = url.pathname.match(/^\/api\/v1\/trials\/(analysis|estimate)(\/result)?$/);
@@ -352,6 +369,10 @@ const server = createServer(async (req, res) => {
         summary: { total_risk_items: 2, chips: { 누락: 1, 중복: 1, 불분명: 0 } },
       };
       const estimateInput: EstimateGenerateRequest = kind === 'estimate' ? JSON.parse(raw) : MOCK_ESTIMATE_INPUT;
+      if (!Array.isArray(estimateInput.공종)) {
+        sendRaw(res, 400, { message: '공종을 입력해 주세요.' });
+        return;
+      }
       const result: EstimateGenerateResponse = {
         ...MOCK_ESTIMATE_RESULT,
         선택_공종: estimateInput.공종,

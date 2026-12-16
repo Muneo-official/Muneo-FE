@@ -1,10 +1,10 @@
 'use client';
 
 import { Button } from '@muneo/design-system';
-import Link from 'next/link';
 import { type TrialKind } from '@/api/trial';
 import * as styles from '@/app/(main)/analysis/page.css';
 import { EmptyState } from '@/components/EmptyState/EmptyState';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 
 export const TrialResultUnavailable = ({ kind, expired }: { kind: TrialKind; expired: boolean }) => (
   <div className={styles.page}>

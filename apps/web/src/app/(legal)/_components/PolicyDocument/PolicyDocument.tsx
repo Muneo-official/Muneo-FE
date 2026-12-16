@@ -1,5 +1,5 @@
 import { Logo } from '@muneo/design-system';
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { CONTACT_EMAIL } from '@/constants/app';
 import { POLICY_DRAFT_VERSION, POLICY_LINKS, POLICY_UPDATED_AT } from '@/constants/policies';
 import { type PolicyContent } from '../../_content/types';

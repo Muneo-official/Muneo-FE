@@ -15,11 +15,11 @@ export const sectionTitle = style({
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.extraBold,
   fontSize: vars.typography.fontSize['3xl'],
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   color: vars.color.neutral.n900,
   opacity: 0.9,
   textAlign: 'center',
-  letterSpacing: '-0.28px',
+  letterSpacing: '-0.02em',
   wordBreak: 'keep-all',
 });
 
@@ -33,14 +33,14 @@ export const sectionDivider = style({
 
 export const sectionSubtitle = style({
   '@media': {
-    [media.mobile]: { fontSize: '15px', lineHeight: 1.6, whiteSpace: 'normal', wordBreak: 'keep-all' },
+    [media.mobile]: { fontSize: '17px', lineHeight: 1.6, whiteSpace: 'normal', wordBreak: 'keep-all' },
   },
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.regular,
-  fontSize: vars.typography.fontSize.md,
-  lineHeight: 'normal',
+  fontSize: '18px',
+  lineHeight: 1.6,
   color: vars.color.neutral.n500,
   textAlign: 'center',
-  letterSpacing: '-0.16px',
+  letterSpacing: '-0.02em',
   wordBreak: 'keep-all',
 });

@@ -1,11 +1,11 @@
 import { adminTheme } from '@muneo/design-system';
+import { documentStyles } from '@muneo/design-system/styles/global.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { QueryProvider } from './providers/QueryProvider';
 import { ToastProvider } from './providers/ToastProvider';
 import './styles/index.css';
-import '@muneo/design-system/styles/global.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -17,4 +17,4 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>
 );
 
-document.documentElement.classList.add(adminTheme);
+document.documentElement.classList.add(adminTheme, documentStyles);

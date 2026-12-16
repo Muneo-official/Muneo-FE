@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { type CSSProperties, type ReactNode } from 'react';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import * as styles from './Locked.css';
 
 export const LockIcon = ({ size = 14 }: { size?: number }) => (

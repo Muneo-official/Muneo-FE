@@ -1,5 +1,5 @@
 import { Logo } from '@muneo/design-system';
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { TAGLINE } from '@/constants/app';
 import * as styles from '../authModal.css';
 

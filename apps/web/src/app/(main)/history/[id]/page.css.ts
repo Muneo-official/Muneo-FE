@@ -25,7 +25,7 @@ export const backButton = style({
   border: 'none',
   padding: 0,
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.medium,
   color: vars.color.neutral.n500,
   cursor: 'pointer',
@@ -52,6 +52,6 @@ export const loadingWrap = style({
 
 export const loadingText = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   color: vars.color.neutral.n500,
 });

@@ -20,10 +20,10 @@ export const content = style({
 });
 
 export const title = style({
-  fontSize: '24px',
+  fontSize: '26px',
   fontFamily: vars.typography.fontFamilyDisplay,
   fontWeight: vars.typography.fontWeight.bold,
   color: '#111827',
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   margin: 0,
 });

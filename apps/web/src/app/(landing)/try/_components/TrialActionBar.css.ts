@@ -23,7 +23,7 @@ export const copy = style({
 
 export const title = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n900,
   lineHeight: 1.5,
@@ -31,7 +31,7 @@ export const title = style({
 
 export const text = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: '13px',
+  fontSize: '15px',
   color: vars.color.neutral.n500,
   lineHeight: 1.6,
 });

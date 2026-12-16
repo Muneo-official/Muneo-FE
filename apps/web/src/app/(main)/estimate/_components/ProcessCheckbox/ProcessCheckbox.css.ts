@@ -36,10 +36,10 @@ export const cardSelected = style([cardBase, { border: `1.5px solid ${vars.color
 export const cardUnselected = style([cardBase, { border: `1.5px solid ${vars.color.neutral.n300}` }]);
 
 export const processName = style({
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'nowrap',
 });
 
@@ -60,10 +60,10 @@ export const detailDot = style([detailDotBase, { backgroundColor: vars.color.neu
 export const detailDotActive = style([detailDotBase, { backgroundColor: vars.color.brand.secondary }]);
 
 export const processDesc = style({
-  fontSize: vars.typography.fontSize.xxs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n400,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'pre-line',
 });

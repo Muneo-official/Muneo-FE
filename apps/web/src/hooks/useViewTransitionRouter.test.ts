@@ -49,6 +49,7 @@ describe('useViewTransitionRouter', () => {
   afterEach(() => {
     Reflect.deleteProperty(document, 'startViewTransition');
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
   it('startViewTransition 미지원 시 router.push를 직접 호출한다', () => {
@@ -94,14 +95,14 @@ describe('useViewTransitionRouter', () => {
     const mock = installTransitionMock();
 
     const { result } = renderHook(() => useViewTransitionRouter());
-    result.current.push('/');
+    result.current.push('/slow');
 
     let settled = false;
     void mock.callbackPromise?.then(() => {
       settled = true;
     });
 
-    vi.advanceTimersByTime(2000);
+    vi.advanceTimersByTime(900);
     await vi.runAllTimersAsync();
 
     expect(settled).toBe(true);
@@ -128,5 +129,34 @@ describe('useViewTransitionRouter', () => {
     const { result } = renderHook(() => useViewTransitionRouter());
     result.current.prefetch('/baz');
     expect(prefetchMock).toHaveBeenCalledExactlyOnceWith('/baz');
+  });
+  it('모션 감소 설정에서는 스냅샷을 만들지 않는다', () => {
+    const { transitionMock } = installTransitionMock();
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true }))
+    );
+    const { result } = renderHook(() => useViewTransitionRouter());
+    result.current.push('/estimate');
+    expect(transitionMock).not.toHaveBeenCalled();
+    expect(pushMock).toHaveBeenCalledExactlyOnceWith('/estimate');
+  });
+  it('동일 경로와 해시 이동에는 화면 전환을 만들지 않는다', () => {
+    const { transitionMock } = installTransitionMock();
+    const { result } = renderHook(() => useViewTransitionRouter());
+    result.current.push('/#faq');
+    expect(transitionMock).not.toHaveBeenCalled();
+  });
+  it('출발 화면의 링크가 언마운트되면 타임아웃 없이 전환을 마친다', async () => {
+    const mock = installTransitionMock();
+    const { result, unmount } = renderHook(() => useViewTransitionRouter());
+    result.current.push('/estimate');
+    let settled = false;
+    void mock.callbackPromise?.then(() => {
+      settled = true;
+    });
+    unmount();
+    await mock.callbackPromise;
+    expect(settled).toBe(true);
   });
 });

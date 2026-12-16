@@ -1,10 +1,11 @@
 'use client';
 
 import { ArrowLeftMdIcon, Button } from '@muneo/design-system';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { saveEstimate } from '@/api/estimate';
 import { useUser } from '@/app/(main)/_components/UserProvider/UserProvider';
+import { useViewTransitionRouter } from '@/hooks/useViewTransitionRouter';
+import { writeHistoryCache } from '@/lib/historyCache';
 import { useEstimateStore } from '../../_store/estimateStore';
 import { mapToApiPayload } from '../../_utils/mapToApiPayload';
 import { EstimateDisclaimer } from '../EstimateDisclaimer/EstimateDisclaimer';
@@ -15,7 +16,7 @@ import { EstimateResultView } from '../EstimateResultView/EstimateResultView';
 export const EstimateResult = () => {
   const { step1, step2, step3, step4, estimateResult, goToStep, reset } = useEstimateStore();
   const user = useUser();
-  const router = useRouter();
+  const router = useViewTransitionRouter();
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -29,7 +30,8 @@ export const EstimateResult = () => {
     setIsSaving(true);
     setSaveError(null);
     try {
-      await saveEstimate({ input, result: estimateResult }, user.id);
+      const { id } = await saveEstimate({ input, result: estimateResult }, user.id);
+      void writeHistoryCache(user.id, id, { kind: 'estimate', input, result: estimateResult });
       reset();
       router.push('/home');
     } catch {

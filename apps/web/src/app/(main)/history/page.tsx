@@ -35,9 +35,11 @@ const buildHistoryRows = (estimates: EstimateItem[], risks: RiskItem[]): History
         date: toDate(item.created_at),
         analysisType: '리스크 진단',
         constructionType: `${item.input.space_type} ${item.input.pyeong}평`,
+        vendor: item.input.company_name,
         risk: {
           missing: diagnosis.missingCount,
           unclear: diagnosis.riskCount,
+          duplicate: diagnosis.insufficientCount,
         },
         status: '완료' as AnalysisStatus,
       },

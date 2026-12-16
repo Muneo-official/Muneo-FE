@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode, useEffect, useId, useRef } from 'react';
+import { useExitAnimation } from '../../hooks/useExitAnimation';
 import { Button } from '../Button';
 import { Portal } from '../Portal';
 import * as styles from './Modal.css';
@@ -33,6 +34,8 @@ export const Modal = ({
   const subtitleId = useId();
   const dialogRef = useRef<HTMLElement>(null);
 
+  const exit = useExitAnimation(dialogRef);
+
   useEffect(() => {
     if (!isOpen) {
       return;
@@ -49,7 +52,7 @@ export const Modal = ({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onCancel();
+        exit(onCancel);
         return;
       }
       if (event.key !== 'Tab' || focusables.length === 0) {
@@ -71,7 +74,7 @@ export const Modal = ({
       document.removeEventListener('keydown', handleKeyDown);
       previouslyFocused?.focus?.();
     };
-  }, [isOpen, onCancel]);
+  }, [isOpen, onCancel, exit]);
 
   if (!isOpen) {
     return null;
@@ -101,7 +104,12 @@ export const Modal = ({
             </div>
 
             <div className={styles.actions}>
-              <Button variant="outlineSecondary" size="sm" className={styles.actionButton} onClick={onCancel}>
+              <Button
+                variant="outlineSecondary"
+                size="sm"
+                className={styles.actionButton}
+                onClick={() => exit(onCancel)}
+              >
                 {cancelLabel}
               </Button>
               <Button variant="primary" size="sm" className={styles.actionButton} onClick={onConfirm}>

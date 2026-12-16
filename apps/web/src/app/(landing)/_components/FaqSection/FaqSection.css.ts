@@ -96,14 +96,14 @@ export const faqQuestionActive = style({
 
 export const questionText = style({
   '@media': {
-    [media.mobile]: { fontSize: '15px', lineHeight: 1.5 },
+    [media.mobile]: { fontSize: '17px', lineHeight: 1.5 },
   },
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.semiBold,
-  fontSize: vars.typography.fontSize.md,
-  lineHeight: 'normal',
+  fontSize: '18px',
+  lineHeight: 1.6,
   color: vars.color.neutral.n900,
-  letterSpacing: '-0.16px',
+  letterSpacing: '-0.02em',
 });
 
 export const questionTextActive = style({
@@ -148,10 +148,10 @@ export const answerText = style({
   padding: vars.space['2xl'],
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.regular,
-  fontSize: vars.typography.fontSize.base,
+  fontSize: '17px',
   lineHeight: '1.7',
   color: vars.color.neutral.n700,
-  letterSpacing: '-0.075px',
+  letterSpacing: '-0.02em',
 });
 
 export const policyLink = style({

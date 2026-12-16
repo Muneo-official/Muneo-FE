@@ -1,8 +1,9 @@
 'use client';
 
 import { CaretDownSmIcon } from '@muneo/design-system';
-import { useRouter } from 'next/navigation';
+import { AnalysisTypeBadge } from '@/components/AnalysisTypeBadge';
 import { TransitionLink } from '@/components/TransitionLink';
+import { useViewTransitionRouter } from '@/hooks/useViewTransitionRouter';
 import { type HistoryRow } from '../../_types/home.types';
 import * as styles from './HistoryTable.css';
 
@@ -11,20 +12,15 @@ interface HistoryTableProps {
   onDelete?: (id: string) => void;
 }
 
-const COLUMNS = ['날짜', '분석 유형', '공사 유형'] as const;
+const COLUMNS = ['날짜', '분석 유형', '업체명'] as const;
 
 const formatDate = (dateStr: string) => {
   const [, month, day] = dateStr.split('-');
   return `${parseInt(month)}월 ${parseInt(day)}일`;
 };
 
-const AnalysisTypeBadge = ({ label }: { label: string }) => {
-  const isRisk = label === '리스크 진단';
-  return <span className={isRisk ? styles.analysisRisk : styles.analysisEstimate}>{label}</span>;
-};
-
 export const HistoryTable = ({ rows, onDelete }: HistoryTableProps) => {
-  const router = useRouter();
+  const router = useViewTransitionRouter();
   return (
     <div className={styles.card}>
       <div className={styles.cardHeader}>
@@ -73,7 +69,13 @@ export const HistoryTable = ({ rows, onDelete }: HistoryTableProps) => {
                 <td className={styles.tdType}>
                   <AnalysisTypeBadge label={row.analysisType} />
                 </td>
-                <td className={styles.tdConstruction}>{row.constructionType}</td>
+                <td className={styles.tdConstruction}>
+                  <span className={styles.vendor}>
+                    {row.vendor?.trim() ||
+                      (row.analysisType === '가견적서 생성' ? '직접 만든 가견적' : '업체명 미입력')}
+                  </span>
+                  <span className={styles.context}>{row.constructionType}</span>
+                </td>
                 <td className={styles.tdAction}>
                   {row.analysisType === '가견적서 생성' && onDelete ? (
                     <button

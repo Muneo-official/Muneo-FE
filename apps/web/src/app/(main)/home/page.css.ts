@@ -1,4 +1,4 @@
-import { media, vars } from '@muneo/design-system';
+import { fadeIn, media, motion, vars } from '@muneo/design-system';
 import { style } from '@vanilla-extract/css';
 
 export const page = style({
@@ -12,6 +12,7 @@ export const page = style({
 });
 
 export const content = style({
+  animation: `${fadeIn} ${motion.panel} ${motion.ease} both`,
   display: 'flex',
   flexDirection: 'column',
   gap: '20px',
@@ -26,11 +27,11 @@ export const greetingSection = style({
 });
 
 export const greetingTitle = style({
-  fontSize: '24px',
+  fontSize: '26px',
   fontFamily: vars.typography.fontFamilyDisplay,
   fontWeight: vars.typography.fontWeight.bold,
   color: 'rgba(17, 24, 39, 0.85)',
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   margin: 0,
 });
 
@@ -39,11 +40,11 @@ export const greetingName = style({
 });
 
 export const greetingSubtitle = style({
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.regular,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n500,
-  letterSpacing: '-0.112px',
+  letterSpacing: '-0.02em',
   opacity: 0.9,
   margin: 0,
 });
@@ -59,25 +60,37 @@ export const actionCard = style({
   display: 'flex',
   flexDirection: 'column',
   gap: '16px',
-  padding: '28px',
+  padding: '40px 28px',
+  minHeight: '220px',
+  justifyContent: 'center',
   borderRadius: '20px',
   background: vars.color.white,
   border: `1px solid ${vars.color.neutral.n200}`,
   textDecoration: 'none',
-  ':hover': { borderColor: vars.color.brand.primary },
+  transition: `transform ${motion.panel} ${motion.ease}, border-color ${motion.normal} ease, box-shadow ${motion.panel} ease`,
+  ':active': { transform: 'scale(0.99)' },
   ':focus-visible': { outline: `3px solid ${vars.color.brand.primary}`, outlineOffset: '3px' },
-  '@media': { [media.mobile]: { padding: '24px 20px' } },
+  '@media': {
+    [media.mobile]: { padding: '24px 20px' },
+    '(hover: hover)': {
+      ':hover': {
+        borderColor: vars.color.brand.primary,
+        transform: 'translateY(-4px)',
+        boxShadow: '0 12px 30px rgba(69,62,239,0.08)',
+      },
+    },
+  },
 });
-export const actionEyebrow = style({ color: vars.color.brand.primary, fontSize: '14px', fontWeight: 600 });
+export const actionEyebrow = style({ color: vars.color.brand.primary, fontSize: '16px', fontWeight: 600 });
 export const actionTitle = style({
   color: vars.color.neutral.n900,
-  fontSize: '23px',
+  fontSize: '25px',
   fontWeight: 700,
   lineHeight: 1.5,
 });
 export const actionDescription = style({
   color: vars.color.neutral.n600,
-  fontSize: '15px',
+  fontSize: '17px',
   lineHeight: 1.8,
   wordBreak: 'keep-all',
 });

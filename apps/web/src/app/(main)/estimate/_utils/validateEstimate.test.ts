@@ -21,7 +21,14 @@ describe('견적 입력 검증', () => {
   it('부분 도배는 공간 선택을 요구하고 모름도 명시적인 답으로 인정한다', () => {
     const wallpaper = { wallpaperType: '실크벽지', wallpaperScope: '부분 도배', underpaperWork: '모름' } as const;
     expect(getMissingProcessFields('wallpaper', { wallpaper })).toContain('부분 도배 공간');
-    expect(getMissingProcessFields('wallpaper', { wallpaper: { ...wallpaper, partialRooms: ['거실'] } })).toEqual([]);
+    expect(getMissingProcessFields('wallpaper', { wallpaper: { ...wallpaper, partialRooms: ['거실'] } })).toContain(
+      '공간별 시공면과 실제 면적'
+    );
+    expect(
+      getMissingProcessFields('wallpaper', {
+        wallpaper: { ...wallpaper, partialRooms: ['거실'], partialAreas: { 거실: { surface: '벽 한 면', area: 8.4 } } },
+      })
+    ).toEqual([]);
   });
   it('위생도기 미선택과 명시적 교체 안함을 구분한다', () => {
     const bathroom = { bathroomSize: '중형(1~2평)', bathroomTileGrade: '중급' } as const;

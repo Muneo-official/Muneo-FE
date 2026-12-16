@@ -7,10 +7,11 @@ import { saveRisk } from '@/api/analyze';
 import { type FullAnalysisTrial } from '@/api/trial';
 import { useUser } from '@/app/(main)/_components/UserProvider/UserProvider';
 import { TransitionLink } from '@/components/TransitionLink';
+import { writeHistoryCache } from '@/lib/historyCache';
 import { DiagnosisReportView } from './DiagnosisReportView';
+import { SaveResultDialog } from './SaveResultDialog';
 import { mapApiReportToDiagnosisResult } from '../../_lib/mapApiReport';
 import { useAnalysisStore } from '../../_store/analysisStore';
-import { DiagnosisFeedback } from '../DiagnosisFeedback/DiagnosisFeedback';
 import * as styles from './DiagnosisReport.css';
 
 export const DiagnosisReport = ({ trial, className }: { trial?: FullAnalysisTrial; className?: string }) => {
@@ -35,6 +36,7 @@ export const DiagnosisReport = ({ trial, className }: { trial?: FullAnalysisTria
   };
   const user = useUser();
   const savingRef = useRef(false);
+  const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
 
@@ -51,7 +53,9 @@ export const DiagnosisReport = ({ trial, className }: { trial?: FullAnalysisTria
     setSaveErrorMsg(null);
     try {
       const { id } = await saveRisk({ input: rawInput, result: { report: rawReport } }, user.id);
+      void writeHistoryCache(user.id, id, { kind: 'risk', result });
       setSavedReportId(id);
+      setShowSaveDialog(true);
     } catch {
       setSaveErrorMsg('저장에 실패했습니다. 다시 시도해 주세요.');
     } finally {
@@ -62,7 +66,9 @@ export const DiagnosisReport = ({ trial, className }: { trial?: FullAnalysisTria
 
   return (
     <DiagnosisReportView result={result} className={className}>
-      <DiagnosisFeedback key={result.analyzedAt} reportId={savedReportId} />
+      {showSaveDialog && savedReportId && (
+        <SaveResultDialog reportId={savedReportId} onClose={() => setShowSaveDialog(false)} onNewAnalysis={reset} />
+      )}
 
       {saveErrorMsg && (
         <p role="alert" className={styles.saveError}>

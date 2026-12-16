@@ -22,9 +22,9 @@ export const badge = style({
   justifyContent: 'center',
   flexShrink: 0,
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.bold,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'normal',
 });
 
@@ -58,10 +58,10 @@ export const title = style({
     [media.mobile]: { lineHeight: 1.5, overflowWrap: 'anywhere' },
   },
   fontFamily: vars.typography.fontFamily,
-  fontSize: '13px',
+  fontSize: '17px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const description = style({
@@ -69,13 +69,12 @@ export const description = style({
     [media.mobile]: { whiteSpace: 'normal', lineHeight: 1.6, overflowWrap: 'anywhere' },
   },
   fontFamily: vars.typography.fontFamily,
-  fontSize: '12px',
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n500,
-  lineHeight: 'normal',
-  whiteSpace: 'nowrap',
+  lineHeight: 1.6,
+  whiteSpace: 'normal',
   overflow: 'hidden',
-  textOverflow: 'ellipsis',
 });
 
 export const actionNote = style({
@@ -86,10 +85,10 @@ export const actionNote = style({
   alignItems: 'center',
   gap: '4px',
   fontFamily: vars.typography.fontFamily,
-  fontSize: '12px',
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.bold,
-  lineHeight: 'normal',
-  whiteSpace: 'nowrap',
+  lineHeight: 1.6,
+  whiteSpace: 'normal',
 });
 
 export const actionNoteDanger = style({ color: vars.color.semantic.danger });
@@ -97,7 +96,7 @@ export const actionNoteInfo = style({ color: vars.color.semantic.info });
 export const actionNoteWarning = style({ color: vars.color.semantic.warning });
 
 export const placeholderLine = style({
-  fontSize: '12px',
-  lineHeight: 'normal',
+  fontSize: '16px',
+  lineHeight: 1.6,
   color: vars.color.neutral.n500,
 });

@@ -1,13 +1,19 @@
 'use client';
 
-import { Button, SelectButton } from '@muneo/design-system';
+import { Button, SelectButton, TextField } from '@muneo/design-system';
 import { type ReactNode, useState } from 'react';
+import { parsePositiveNumber } from '@/lib/parsers/parseNumber';
 import { useEstimateStore } from '../../_store/estimateStore';
 import {
   BASIC_PROCESSES,
   OPTIONAL_PROCESSES,
   SANITARY_WARES,
   WALLPAPER_ROOMS,
+  WALLPAPER_SCOPES,
+  WALLPAPER_SURFACES,
+  TILE_MATERIAL_OPTIONS,
+  TILE_DIMENSION_OPTIONS,
+  TILE_ORIGIN_OPTIONS,
   type BathroomDetail,
   type FlooringDetail,
   type KitchenDetail,
@@ -62,7 +68,7 @@ const WallpaperSection = ({ data, onChange }: SectionProps<WallpaperDetail>) => 
     </Field>
     <Field label="시공 범위">
       <div className={styles.buttonRow}>
-        {(['전체(벽면+천장)', '벽면만', '부분 도배'] as const).map((opt) => (
+        {WALLPAPER_SCOPES.map((opt) => (
           <SelectButton
             key={opt}
             selected={data.wallpaperScope === opt}
@@ -89,6 +95,70 @@ const WallpaperSection = ({ data, onChange }: SectionProps<WallpaperDetail>) => 
           ))}
         </div>
       </Field>
+    )}
+    {data.wallpaperScope === '부분 도배' &&
+      (data.partialRooms ?? []).map((room) => (
+        <fieldset key={room} className={styles.areaField}>
+          <legend className={styles.fieldLabel}>{room} 시공 범위</legend>
+          <div className={styles.buttonRow}>
+            {WALLPAPER_SURFACES.map((surface) => (
+              <SelectButton
+                key={surface}
+                selected={data.partialAreas?.[room]?.surface === surface}
+                onClick={() =>
+                  onChange({
+                    partialAreas: {
+                      ...data.partialAreas,
+                      [room]: { surface, area: data.partialAreas?.[room]?.area ?? null },
+                    },
+                  })
+                }
+              >
+                {surface}
+              </SelectButton>
+            ))}
+          </div>
+          <label className={styles.fieldLabel} htmlFor={`wallpaper-area-${room}`}>
+            {room} 실제 시공 면적 (㎡)
+          </label>
+          <TextField
+            id={`wallpaper-area-${room}`}
+            type="number"
+            min="0.01"
+            step="any"
+            placeholder="예: 8.4"
+            value={data.partialAreas?.[room]?.area ?? ''}
+            onChange={(event) =>
+              onChange({
+                partialAreas: {
+                  ...data.partialAreas,
+                  [room]: {
+                    surface: data.partialAreas?.[room]?.surface ?? '벽 한 면',
+                    area: parsePositiveNumber(event.target.value),
+                  },
+                },
+              })
+            }
+          />
+        </fieldset>
+      ))}
+    {(data.wallpaperScope === '벽면만' || data.wallpaperScope === '천장만') && (
+      <Field label="실제 시공 면적 (㎡)" conditional>
+        <TextField
+          aria-label="도배 실제 시공 면적 (㎡)"
+          type="number"
+          min="0.01"
+          step="any"
+          value={data.surfaceArea ?? ''}
+          onChange={(event) => onChange({ surfaceArea: parsePositiveNumber(event.target.value) })}
+        />
+      </Field>
+    )}
+    {data.wallpaperScope && data.wallpaperScope !== '전체(벽면+천장)' && (
+      <p className={styles.infoNote}>
+        집 전체의 평수가 아닌, 도배할 면의 면적을 입력해 주세요. 벽 한 면은 가로 × 높이로 계산해요. 예: 3.5m × 2.4m =
+        8.4㎡. 인건비·운송비는 면적에 비례해 줄어들지 않아요.
+      </p>
     )}
     <Field label="초배 작업">
       <div className={styles.buttonRow}>
@@ -178,37 +248,134 @@ const BathroomSection = ({ data, onChange }: SectionProps<BathroomDetail>) => (
         ))}
       </div>
     </Field>
-    <Field label="타일 등급">
+    <Field label="욕실 시공 범위">
       <div className={styles.buttonRow}>
-        {(['일반', '중급', '고급(수입)'] as const).map((opt) => (
+        {(['전면 리모델링', '타일 교체'] as const).map((scope) => (
           <SelectButton
-            key={opt}
-            selected={data.bathroomTileGrade === opt}
-            onClick={() => onChange({ bathroomTileGrade: opt })}
+            key={scope}
+            selected={(data.bathroomScope ?? '전면 리모델링') === scope}
+            onClick={() =>
+              onChange({
+                bathroomScope: scope,
+                ...(scope === '타일 교체' ? { tileDetailsEnabled: true, sanitaryWare: [] } : {}),
+              })
+            }
           >
-            {opt}
+            {scope}
           </SelectButton>
         ))}
       </div>
     </Field>
-    <Field label="위생도기">
+    <Field label="타일 선택 방식">
       <div className={styles.buttonRow}>
-        <SelectButton selected={data.sanitaryWare?.length === 0} onClick={() => onChange({ sanitaryWare: [] })}>
-          교체 안함
+        {data.bathroomScope !== '타일 교체' && (
+          <SelectButton selected={!data.tileDetailsEnabled} onClick={() => onChange({ tileDetailsEnabled: false })}>
+            등급으로 선택
+          </SelectButton>
+        )}
+        <SelectButton
+          selected={Boolean(data.tileDetailsEnabled)}
+          onClick={() => onChange({ tileDetailsEnabled: true })}
+        >
+          재질·규격 직접 선택
         </SelectButton>
-        {SANITARY_WARES.map((item) => (
-          <SelectButton
-            key={item}
-            selected={(data.sanitaryWare ?? []).includes(item)}
-            onClick={() => onChange({ sanitaryWare: toggleItem(data.sanitaryWare ?? [], item) })}
-          >
-            {item}
-          </SelectButton>
-        ))}
       </div>
     </Field>
+    {!data.tileDetailsEnabled && (
+      <Field label="타일 등급">
+        <div className={styles.buttonRow}>
+          {(['일반', '중급', '고급(수입)'] as const).map((opt) => (
+            <SelectButton
+              key={opt}
+              selected={data.bathroomTileGrade === opt}
+              onClick={() => onChange({ bathroomTileGrade: opt })}
+            >
+              {opt}
+            </SelectButton>
+          ))}
+        </div>
+      </Field>
+    )}
+    {data.tileDetailsEnabled && (
+      <>
+        <Field label="타일 재질">
+          <div className={styles.buttonRow}>
+            {TILE_MATERIAL_OPTIONS.map((value) => (
+              <SelectButton
+                key={value}
+                selected={data.tileMaterial === value}
+                onClick={() => onChange({ tileMaterial: value })}
+              >
+                {value}
+              </SelectButton>
+            ))}
+          </div>
+        </Field>
+        <Field label="타일 규격 (mm)">
+          <div className={styles.buttonRow}>
+            {TILE_DIMENSION_OPTIONS.map((value) => (
+              <SelectButton
+                key={value}
+                selected={data.tileDimension === value}
+                onClick={() => onChange({ tileDimension: value })}
+              >
+                {value}
+              </SelectButton>
+            ))}
+          </div>
+        </Field>
+        <Field label="타일 원산지">
+          <div className={styles.buttonRow}>
+            {TILE_ORIGIN_OPTIONS.map((value) => (
+              <SelectButton
+                key={value}
+                selected={data.tileOrigin === value}
+                onClick={() => onChange({ tileOrigin: value })}
+              >
+                {value}
+              </SelectButton>
+            ))}
+          </div>
+        </Field>
+        <Field label="타일 실제 시공 면적 (㎡)">
+          <TextField
+            aria-label="타일 실제 시공 면적 (㎡)"
+            type="number"
+            min="0.01"
+            step="any"
+            placeholder="벽과 바닥의 시공 면적 합계"
+            value={data.tileArea ?? ''}
+            onChange={(event) => onChange({ tileArea: parsePositiveNumber(event.target.value) })}
+          />
+        </Field>
+        <p className={styles.infoNote}>
+          시공할 모든 욕실의 타일 면적을 합쳐 입력해 주세요. 같은 재질·규격·원산지의 단가 사례가 부족하면 현장 견적이
+          필요한 항목으로 안내해요.
+        </p>
+      </>
+    )}
+    {data.bathroomScope !== '타일 교체' && (
+      <Field label="위생도기">
+        <div className={styles.buttonRow}>
+          <SelectButton selected={data.sanitaryWare?.length === 0} onClick={() => onChange({ sanitaryWare: [] })}>
+            교체 안함
+          </SelectButton>
+          {SANITARY_WARES.map((item) => (
+            <SelectButton
+              key={item}
+              selected={(data.sanitaryWare ?? []).includes(item)}
+              onClick={() => onChange({ sanitaryWare: toggleItem(data.sanitaryWare ?? [], item) })}
+            >
+              {item}
+            </SelectButton>
+          ))}
+        </div>
+      </Field>
+    )}
     <p className={styles.infoNote}>
-      기본 정보에서 입력한 화장실 개수로 산출해요. 현재 산출 기준에는 방수 공사가 포함돼요.
+      {data.bathroomScope === '타일 교체'
+        ? '타일 교체 비용을 계산해요. 도기 교체·방수·철거는 별도로 업체에 확인해 주세요.'
+        : '욕실 전체 공사는 기본 정보의 화장실 개수를 참고해요. 타일 상세 조건을 지정하면 타일 비용을 먼저 산출하고, 나머지 공사는 현장 견적으로 확인해요.'}
     </p>
   </div>
 );
@@ -276,7 +443,7 @@ export const Step2ProcessSelection = () => {
     <div className={styles.container}>
       <div className={styles.header}>
         <h2 className={styles.title}>
-          Step 2 <span className={styles.titleAccent}>시공 대상 공정</span>를 선택해주세요
+          Step 2 <span className={styles.titleAccent}>시공 대상 공정</span>을 선택해 주세요
         </h2>
         <span className={styles.titleHint}>전체 리모델링 선택 시 기본 공정이 자동 포함됩니다. 개별 해제 가능.</span>
       </div>
@@ -354,7 +521,7 @@ export const Step2ProcessSelection = () => {
               </span>
               <p className={styles.detailHint}>
                 선택한 공정의 모든 항목을 확인해 주세요. 판단이 어려운 항목은 ‘모름’을 선택할 수 있어요. 철거는 선택
-                여부만 반영되며, 나머지 공정은 일반 기준으로 산출돼요.
+                여부를 반영해요. 부분 도배·타일 상세 조건은 실제 시공 면적과 같은 자재의 사례 단가로 계산해요.
               </p>
               <div className={styles.accordionList}>
                 {detailProcesses.map((process) => {
@@ -413,7 +580,7 @@ export const Step2ProcessSelection = () => {
           )}
 
           {validationError && (
-            <p role="alert" style={{ color: 'red', fontSize: '13px', marginBottom: '8px' }}>
+            <p role="alert" style={{ color: 'red', fontSize: '15px', marginBottom: '8px' }}>
               {validationError}
             </p>
           )}

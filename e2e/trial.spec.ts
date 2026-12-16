@@ -22,7 +22,7 @@ async function fillAnalysis(page: Page) {
     .setInputFiles({ name: 'estimate.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 test') });
 }
 async function expectTrialReport(page: Page) {
-  await expect(page.getByRole('heading', { name: '진단 레포트' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '견적서 진단 결과' })).toBeVisible();
   await expect(page.getByText('폐기물 처리 비용 확인', { exact: true }).first()).toBeVisible();
 }
 async function analyze(page: Page) {
@@ -57,7 +57,7 @@ test('비회원 진단은 일부만 응답하고 로그인 후 재분석 없이 
   await expectTrialReport(page);
   // 대표 공정은 전부 공개하고, 잠긴 공정은 이름과 건수만 보여준다.
   await expect(page.getByText('운반과 처리 비용이 포함되어 있나요?', { exact: true }).first()).toBeVisible();
-  await expect(page.getByRole('button', { name: /도배 공사.*확인 필요 1건/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /도배 공사.*중복 1건/ })).toBeVisible();
   await expect(page.getByText('비공개 전체 항목: 도배 인건비', { exact: true })).toHaveCount(0);
   await expect(page.getByText('나머지 1개 공정의 진단이 잠겨 있어요')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('trial-preview.png'), fullPage: true });

@@ -1,4 +1,6 @@
 import { style } from '@vanilla-extract/css';
+import { motion } from '../../styles/motion';
+import { panelIn } from '../../styles/motion.css';
 import { media } from '../../styles/responsive';
 import { vars } from '../../styles/tokens.css';
 import { typographyStyles } from '../../styles/typography';
@@ -42,6 +44,8 @@ export const trigger = style({
 });
 
 export const panel = style({
+  animation: `${panelIn} ${motion.normal} ${motion.ease} both`,
+  transformOrigin: 'top center',
   '@media': {
     [media.mobile]: { width: '100%', maxHeight: 'min(320px, 50dvh)', overflowY: 'auto', padding: '6px 12px' },
   },
@@ -66,6 +70,9 @@ export const panel = style({
 });
 
 export const optionItem = style({
+  transition: `color ${motion.fast} ease, background-color ${motion.fast} ease`,
+  borderRadius: '6px',
+  ':hover': { color: vars.color.brand.secondary, background: vars.color.brand.primaryBg },
   '@media': {
     [media.mobile]: { minHeight: '44px', display: 'flex', alignItems: 'center', whiteSpace: 'normal' },
   },
@@ -86,7 +93,7 @@ export const optionItem = style({
 export const caret = style({
   flexShrink: 0,
   color: vars.color.neutral.n500,
-  transition: 'transform 0.15s ease',
+  transition: `transform ${motion.normal} ${motion.ease}`,
 });
 
 export const caretOpen = style({

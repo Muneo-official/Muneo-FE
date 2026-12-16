@@ -1,4 +1,4 @@
-import { vars } from '@muneo/design-system';
+import { fadeIn, motion, vars } from '@muneo/design-system';
 import { keyframes, style } from '@vanilla-extract/css';
 
 export {
@@ -14,11 +14,24 @@ export {
 } from '../authModal.css';
 
 export const inner = style({
+  transition: `opacity ${motion.fast} ease, transform ${motion.normal} ${motion.ease}`,
+  selectors: { '&[data-redirecting="true"]': { opacity: 0, transform: 'translateY(-6px)' } },
   display: 'flex',
   flexDirection: 'column',
   gap: '6px',
   width: '340px',
   maxWidth: '100%',
+});
+
+export const pending = style({
+  position: 'absolute',
+  inset: 0,
+  display: 'grid',
+  placeItems: 'center',
+  padding: '16px',
+  borderRadius: 'inherit',
+  background: '#faf9fe',
+  animation: `${fadeIn} ${motion.normal} ease both`,
 });
 
 export const formSection = style({

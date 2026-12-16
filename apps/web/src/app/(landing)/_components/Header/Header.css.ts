@@ -7,6 +7,7 @@ const slideDown = keyframes({
 });
 
 export const header = style({
+  viewTransitionName: 'page-header',
   '@media': {
     [media.mobile]: { height: '104px' },
     '(prefers-reduced-motion: reduce)': { animation: 'none' },
@@ -48,8 +49,8 @@ export const inner = style({
 
 export const logoSection = style({
   display: 'flex',
-  alignItems: 'center',
-  gap: '6px',
+  alignItems: 'flex-end',
+  gap: '10px',
   flexShrink: 0,
 });
 
@@ -64,10 +65,12 @@ export const tagline = style({
     [media.tablet]: { display: 'none' },
   },
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '16px',
+  lineHeight: 1.2,
+  paddingBottom: '2px',
   fontWeight: vars.typography.fontWeight.regular,
   color: '#8A7DA5',
-  letterSpacing: '-0.08px',
+  letterSpacing: '-0.02em',
   whiteSpace: 'nowrap',
   flexShrink: 0,
 });
@@ -97,10 +100,10 @@ export const navList = style({
 
 export const navLink = style({
   '@media': {
-    [media.mobile]: { display: 'flex', alignItems: 'center', minHeight: '44px', fontSize: '13px' },
+    [media.mobile]: { display: 'flex', alignItems: 'center', minHeight: '44px', fontSize: '15px' },
   },
   fontFamily: vars.typography.fontFamily,
-  fontSize: '15px',
+  fontSize: '17px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n500,
   textDecoration: 'none',
@@ -128,7 +131,7 @@ export const loginLink = style({
   display: 'inline-flex',
   alignItems: 'center',
   minHeight: '44px',
-  fontSize: '13px',
+  fontSize: '15px',
   color: vars.color.neutral.n600,
   textDecoration: 'none',
 });

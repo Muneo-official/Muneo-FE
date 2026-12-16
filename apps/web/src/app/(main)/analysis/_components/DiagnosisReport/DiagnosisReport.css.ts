@@ -25,13 +25,13 @@ export const headerLeft = style({
 
 export const reportTitle = style({
   '@media': {
-    [media.mobile]: { fontSize: '24px', overflowWrap: 'anywhere' },
+    [media.mobile]: { fontSize: '26px', overflowWrap: 'anywhere' },
   },
   fontFamily: vars.typography.fontFamily,
   fontSize: '30px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const reportMeta = style({
@@ -39,10 +39,10 @@ export const reportMeta = style({
     [media.mobile]: { lineHeight: 1.6, overflowWrap: 'anywhere' },
   },
   fontFamily: vars.typography.fontFamily,
-  fontSize: '13px',
+  fontSize: '15px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n500,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const summaryCards = style({
@@ -51,12 +51,14 @@ export const summaryCards = style({
     [media.mobile]: { flexDirection: 'column', gap: '12px' },
   },
   display: 'flex',
-  gap: '55px',
+  gap: '20px',
   alignItems: 'stretch',
 });
 
 export const summaryCard = style({
   flex: '1 0 0',
+  minHeight: '144px',
+  padding: '28px',
   alignSelf: 'stretch',
 });
 
@@ -79,7 +81,7 @@ export const actionRow = style({
 
 export const saveError = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   color: vars.color.semantic.danger,
   textAlign: 'right',
 });

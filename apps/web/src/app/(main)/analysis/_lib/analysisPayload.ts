@@ -48,7 +48,7 @@ export const buildAnalysisPayload = (form: AnalysisFormData, files: UploadedFile
     room_count: form.roomCount,
     floor: form.floor,
     elevator: form.elevator === '있음',
-    region: form.region,
+    region: form.region === '비수도권' ? '지방' : form.region,
     building_age: form.buildingAge,
     company_name: form.companyName.trim(),
   };

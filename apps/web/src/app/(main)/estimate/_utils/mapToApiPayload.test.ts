@@ -44,3 +44,40 @@ describe('화장실 개수와 선택한 공정 반영', () => {
     expect(result.욕실).toBeUndefined();
   });
 });
+
+describe('실제 시공 면적과 자재 상세 조건', () => {
+  it('선택한 공간의 면적만 전송하고 해제한 공간의 이전 면적은 제외한다', () => {
+    const result = mapToApiPayload(STEP1, { mode: 'partial', selectedProcesses: ['wallpaper'] }, STEP3, {
+      wallpaper: {
+        wallpaperType: '실크벽지',
+        wallpaperScope: '부분 도배',
+        underpaperWork: '미포함',
+        partialRooms: ['거실'],
+        partialAreas: { 거실: { surface: '벽 한 면', area: 8.4 }, 주방: { surface: '천장만', area: 12 } },
+      },
+    });
+    expect(result.도배?.상세범위).toEqual([{ 공간: '거실', 시공면: '벽 한 면', 면적_m2: 8.4 }]);
+  });
+  it('타일 면적은 욕실 개수와 별도로 입력된 합계를 전송한다', () => {
+    const bathroom = {
+      bathroomScope: '타일 교체',
+      tileDetailsEnabled: true,
+      tileMaterial: '포세린',
+      tileDimension: '600×600',
+      tileOrigin: '국산',
+      tileArea: 20,
+    } as const;
+    const result = mapToApiPayload(STEP1, { mode: 'partial', selectedProcesses: ['bathroom'] }, STEP3, { bathroom });
+    expect(result.욕실).toMatchObject({
+      개수: 2,
+      시공범위: '타일 교체',
+      방수포함: '없음',
+      타일상세: { 재질: '포세린', 규격: '600×600', 원산지: '국산', 면적_m2: 20 },
+    });
+    expect(
+      mapToApiPayload(STEP1, { mode: 'partial', selectedProcesses: ['bathroom'] }, STEP3, {
+        bathroom: { ...bathroom, tileDetailsEnabled: false, bathroomScope: '전면 리모델링' },
+      }).욕실?.타일상세
+    ).toBeUndefined();
+  });
+});

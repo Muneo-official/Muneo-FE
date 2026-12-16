@@ -15,7 +15,7 @@ const SPACE_TYPE_OPTIONS: Array<{ value: SpaceType; label: string }> = [
 const REGION_OPTIONS: Array<{ value: Region; label: string }> = [
   { value: '서울', label: '서울' },
   { value: '수도권', label: '수도권' },
-  { value: '지방', label: '지방' },
+  { value: '비수도권', label: '비수도권' },
 ];
 const BUILDING_AGE_OPTIONS: Array<{ value: BuildingAge; label: string }> = [
   { value: '10년 이하', label: '10년 이하' },

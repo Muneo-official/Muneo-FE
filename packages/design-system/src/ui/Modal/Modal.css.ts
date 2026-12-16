@@ -1,8 +1,11 @@
 import { style } from '@vanilla-extract/css';
+import { motion } from '../../styles/motion';
+import { fadeIn, panelIn } from '../../styles/motion.css';
 import { media } from '../../styles/responsive';
 import { vars } from '../../styles/tokens.css';
 
 export const backdrop = style({
+  animation: `${fadeIn} ${motion.normal} ease both`,
   position: 'fixed',
   inset: 0,
   zIndex: 1000,
@@ -14,6 +17,7 @@ export const backdrop = style({
 });
 
 export const modal = style({
+  animation: `${panelIn} ${motion.panel} ${motion.ease} both`,
   '@media': {
     [media.mobile]: { padding: '28px 24px', maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto' },
   },

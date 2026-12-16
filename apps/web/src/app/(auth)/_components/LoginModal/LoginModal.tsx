@@ -6,6 +6,7 @@ import { type FieldErrors, type UseFormRegister } from 'react-hook-form';
 import { type LoginFormValues } from '@/lib/validations/auth';
 import { AuthIntentNotice } from '../AuthIntentNotice/AuthIntentNotice';
 import { AuthModalHeader } from '../AuthModalHeader';
+import { AuthProgressCard } from '../AuthPending/AuthPending';
 import * as styles from './LoginModal.css';
 
 export interface LoginModalProps {
@@ -14,6 +15,7 @@ export interface LoginModalProps {
   errors: FieldErrors<LoginFormValues>;
   isLoading?: boolean;
   isRedirecting?: boolean;
+  destination?: string;
   isKakaoLoading?: boolean;
   onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
   onKakaoLogin?: () => void;
@@ -29,6 +31,7 @@ export const LoginModal = ({
   errors,
   isLoading,
   isRedirecting,
+  destination,
   isKakaoLoading,
   onSubmit,
   onKakaoLogin,
@@ -42,14 +45,22 @@ export const LoginModal = ({
   const isBusy = Boolean(isLoading || isKakaoLoading);
 
   return (
-    <div className={[styles.modal, className].filter(Boolean).join(' ')}>
+    <div className={[styles.modal, className].filter(Boolean).join(' ')} aria-busy={isBusy}>
       {onClose && (
         <button type="button" className={styles.closeButton} onClick={onClose} aria-label="닫기">
           <CloseRoundFill />
         </button>
       )}
       {/* JS 로드 전에 제출돼도 자격 증명이 GET 쿼리스트링(URL·방문 기록·분석 이벤트)에 남지 않도록 POST로 둔다. */}
-      <form className={styles.inner} method="post" onSubmit={onSubmit} noValidate>
+      <form
+        className={styles.inner}
+        data-redirecting={Boolean(isRedirecting)}
+        inert={isRedirecting}
+        aria-hidden={isRedirecting || undefined}
+        method="post"
+        onSubmit={onSubmit}
+        noValidate
+      >
         <div className={styles.upper}>
           <AuthModalHeader onLogoClick={onLogoClick} />
           <AuthIntentNotice mode="login" />
@@ -130,6 +141,11 @@ export const LoginModal = ({
           </div>
         </div>
       </form>
+      {isRedirecting && (
+        <div className={styles.pending}>
+          <AuthProgressCard complete embedded destination={destination} />
+        </div>
+      )}
     </div>
   );
 };

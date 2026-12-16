@@ -14,7 +14,8 @@ interface LoginSectionProps {
 
 export const LoginSection = ({ onLogoClick, onClose, onForgotPassword, onSignUp }: LoginSectionProps) => {
   const router = useRouter();
-  const { register, errors, isLoading, isRedirecting, isKakaoLoading, onSubmit, handleKakaoLogin } = useLoginForm();
+  const { register, errors, isLoading, isRedirecting, destination, isKakaoLoading, onSubmit, handleKakaoLogin } =
+    useLoginForm();
 
   return (
     <LoginModal
@@ -22,6 +23,7 @@ export const LoginSection = ({ onLogoClick, onClose, onForgotPassword, onSignUp 
       errors={errors}
       isLoading={isLoading}
       isRedirecting={isRedirecting}
+      destination={destination}
       isKakaoLoading={isKakaoLoading}
       onSubmit={onSubmit}
       onLogoClick={onLogoClick}

@@ -9,5 +9,5 @@ export const wrapper = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  backgroundColor: '#f3f4f6',
+  background: 'radial-gradient(ellipse at 50% 30%, #eee9ff, #f8f9fc 65%)',
 });

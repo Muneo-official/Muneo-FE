@@ -1,4 +1,4 @@
-import { vars } from '@muneo/design-system';
+import { fadeIn, motion, panelIn, vars } from '@muneo/design-system';
 import { style } from '@vanilla-extract/css';
 
 export const page = style({
@@ -9,6 +9,7 @@ export const page = style({
   background: vars.color.neutral.nSurface,
 });
 export const panel = style({
+  animation: `${panelIn} ${motion.panel} ${motion.ease} both`,
   width: '100%',
   maxWidth: '520px',
   padding: '40px 24px',
@@ -39,9 +40,16 @@ export const description = style({
 });
 export const actions = style({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' });
 export const overlay = style({
+  animation: `${fadeIn} ${motion.normal} ease both`,
   position: 'fixed',
   inset: 0,
   zIndex: 10000,
+  width: '100vw',
+  height: '100dvh',
+  maxWidth: 'none',
+  maxHeight: 'none',
+  margin: 0,
+  border: 'none',
   overflowY: 'auto',
   padding: '24px',
   background: 'rgba(17, 24, 39, 0.45)',

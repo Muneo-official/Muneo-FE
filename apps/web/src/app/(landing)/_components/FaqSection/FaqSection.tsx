@@ -1,8 +1,8 @@
 'use client';
 
 import { clsx } from 'clsx';
-import Link from 'next/link';
 import { useState } from 'react';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { sectionDivider, sectionHeader, sectionSubtitle, sectionTitle } from '../sectionHeader.css';
 import * as styles from './FaqSection.css';
 

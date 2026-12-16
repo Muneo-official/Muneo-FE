@@ -48,18 +48,18 @@ export const logoRow = style({
 export const tagline = style({
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.regular,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   color: '#8a7da5',
-  letterSpacing: '-0.08px',
+  letterSpacing: '-0.02em',
 });
 
 export const description = style({
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.regular,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   color: vars.color.neutral.n500,
   lineHeight: '1.7',
-  letterSpacing: '-0.065px',
+  letterSpacing: '-0.02em',
 });
 
 export const links = style({
@@ -86,9 +86,9 @@ export const linkGroup = style({
 export const linkGroupTitle = style({
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.semiBold,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   color: vars.color.neutral.n900,
-  letterSpacing: '-0.065px',
+  letterSpacing: '-0.02em',
   margin: 0,
 });
 
@@ -107,10 +107,10 @@ export const linkItem = style({
   },
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.regular,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   color: vars.color.neutral.n500,
   lineHeight: '1.5',
-  letterSpacing: '-0.065px',
+  letterSpacing: '-0.02em',
   textDecoration: 'none',
   transition: 'color 0.15s ease',
   ':hover': {
@@ -133,7 +133,7 @@ export const bottom = style({
 export const copyright = style({
   fontFamily: vars.typography.fontFamily,
   fontWeight: vars.typography.fontWeight.regular,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   color: vars.color.neutral.n400,
-  letterSpacing: '-0.06px',
+  letterSpacing: '-0.02em',
 });

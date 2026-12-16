@@ -1,4 +1,4 @@
-import { media, vars } from '@muneo/design-system';
+import { media, motion, vars } from '@muneo/design-system';
 import { style } from '@vanilla-extract/css';
 
 export const section = style({
@@ -19,7 +19,7 @@ export const container = style({
   textAlign: 'center',
   '@media': { [media.mobile]: { padding: '36px 20px', gap: '16px' } },
 });
-export const eyebrow = style({ fontSize: '14px', fontWeight: 600, color: vars.color.brand.secondary });
+export const eyebrow = style({ fontSize: '16px', fontWeight: 600, color: vars.color.brand.secondary });
 export const title = style({
   fontSize: '32px',
   fontWeight: 700,
@@ -30,9 +30,22 @@ export const title = style({
 });
 export const description = style({
   color: vars.color.neutral.n600,
-  fontSize: '16px',
+  fontSize: '18px',
   lineHeight: 1.7,
   wordBreak: 'keep-all',
   marginBottom: '12px',
 });
-export const loginNote = style({ fontSize: '13px', lineHeight: 1.7, color: vars.color.neutral.n600 });
+export const loginNote = style({ fontSize: '15px', lineHeight: 1.7, color: vars.color.neutral.n600 });
+export const loginLink = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  minHeight: '44px',
+  padding: '0 8px',
+  borderRadius: '8px',
+  color: '#624096',
+  fontWeight: 600,
+  textDecoration: 'none',
+  transition: `background-color ${motion.normal} ease, color ${motion.normal} ease`,
+  ':hover': { backgroundColor: '#eae1f8', color: '#4d2b7d' },
+  ':focus-visible': { outline: `2px solid ${vars.color.brand.secondary}`, outlineOffset: '2px' },
+});

@@ -18,9 +18,10 @@ export const getFeedbackMode = (): FeedbackMode => {
 interface DiagnosisFeedbackProps {
   reportId?: string | null;
   mode?: FeedbackMode;
+  onSubmitted?: () => void;
 }
 
-const FeedbackForm = ({ reportId }: { reportId?: string }) => {
+const FeedbackForm = ({ reportId, onSubmitted }: { reportId?: string; onSubmitted?: () => void }) => {
   const feedback = useDiagnosisFeedback(reportId);
   const { draft, phase, submitted, persisted, busy, error, conflict } = feedback;
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -205,7 +206,15 @@ const FeedbackForm = ({ reportId }: { reportId?: string }) => {
                 의견 수정
               </Button>
             ) : (
-              <Button onClick={feedback.save} disabled={busy} aria-busy={busy}>
+              <Button
+                onClick={async () => {
+                  if (await feedback.save()) {
+                    onSubmitted?.();
+                  }
+                }}
+                disabled={busy}
+                aria-busy={busy}
+              >
                 {busy ? '보내는 중...' : preview ? '피드백 미리보기' : '의견 보내기'}
               </Button>
             )}
@@ -228,7 +237,7 @@ const FeedbackForm = ({ reportId }: { reportId?: string }) => {
   );
 };
 
-export const DiagnosisFeedback = ({ reportId, mode = getFeedbackMode() }: DiagnosisFeedbackProps) => {
+export const DiagnosisFeedback = ({ reportId, mode = getFeedbackMode(), onSubmitted }: DiagnosisFeedbackProps) => {
   const titleId = useId();
   if (mode === 'disabled') {
     return null;
@@ -243,6 +252,7 @@ export const DiagnosisFeedback = ({ reportId, mode = getFeedbackMode() }: Diagno
         <p className={styles.notice}>의견을 보내려면 아래에서 진단 결과를 먼저 저장해 주세요.</p>
       ) : (
         <FeedbackForm
+          onSubmitted={onSubmitted}
           key={`${mode}:${reportId ?? ''}`}
           reportId={mode === 'api' ? (reportId ?? undefined) : undefined}
         />

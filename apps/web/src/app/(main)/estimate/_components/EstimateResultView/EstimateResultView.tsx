@@ -2,17 +2,13 @@
 
 import { CaretDownSmIcon } from '@muneo/design-system';
 import { type ReactNode, useState } from 'react';
-import { type EstimateGenerateRequest, type EstimateLineItem, type EstimateResultData } from '@/api/estimate';
+import { type EstimateGenerateRequest, type EstimateResultData } from '@/api/estimate';
+import { verifiedEstimateResult } from '@/api/estimate/verifiedResult';
 import { type EstimateLockedProcess } from '@/api/trial';
 import { LockedArea, LockedBar, LockedValue } from '@/components/Locked/Locked';
+import { Collapsible } from '@/components/Motion/Collapsible';
+import { formatEstimateRange as formatRange, groupEstimateItems } from '../../_utils/resultDisplay';
 import * as styles from '../Step5EstimateReview/Step5EstimateReview.css';
-
-const formatWon = (amount: number): string => {
-  const man = Math.round(amount / 10000);
-  return `${man.toLocaleString('ko-KR')}만원`;
-};
-
-const formatRange = (min: number, max: number): string => `${formatWon(min)} ~ ${formatWon(max)}`;
 
 const SELECTION_ONLY_KO = new Set(['전기/조명', '목공', '도장', '마감/공과잡비', '창호', '도어', '필름', '가구']);
 
@@ -28,33 +24,26 @@ export interface EstimateResultLock {
 
 // ─────────── 아코디언 아이템 ───────────
 
-interface DisplayItem {
-  name: string;
-  range: string;
-  refCount: number;
-}
-
 interface ProcessEstimateDisplay {
   processName: string;
   totalRange: string;
-  items: DisplayItem[];
+  items: ReturnType<typeof groupEstimateItems>;
   insufficientData: boolean;
+  siteReason?: string;
 }
 
-const buildDisplayItems = (lineItems: EstimateLineItem[]): DisplayItem[] =>
-  lineItems.map((item) => ({
-    name: item.description,
-    range: formatRange(item.amount_range.최소, item.amount_range.최대),
-    refCount: item.등장_사례_수,
-  }));
-
 const AccordionItem = ({ estimate }: { estimate: ProcessEstimateDisplay }) => {
-  const [isOpen, setIsOpen] = useState(estimate.items.length > 0);
-  const hasRefData = estimate.items.some((item) => item.refCount > 0);
+  const [isOpen, setIsOpen] = useState(estimate.items.length > 0 || Boolean(estimate.siteReason));
+  const hasRefData = estimate.items.some((item) => item.entries.some((entry) => (entry.등장_사례_수 ?? 0) > 0));
 
   return (
     <div className={styles.accordionItemWrapper}>
-      <button type="button" className={styles.accordionHeader} onClick={() => setIsOpen((prev) => !prev)}>
+      <button
+        type="button"
+        className={styles.accordionHeader}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+      >
         <div className={styles.accordionHeaderLeft}>
           <span className={`${styles.accordionArrow}${isOpen ? ` ${styles.accordionArrowOpen}` : ''}`}>
             <CaretDownSmIcon width={24} height={24} />
@@ -64,13 +53,14 @@ const AccordionItem = ({ estimate }: { estimate: ProcessEstimateDisplay }) => {
         <span className={styles.accordionAmount}>{estimate.totalRange}</span>
       </button>
 
-      <div className={`${styles.accordionBody}${isOpen ? ` ${styles.accordionBodyOpen}` : ''}`}>
+      <Collapsible open={isOpen} className={styles.accordionBody} lazy={false}>
+        {estimate.siteReason && <p className={styles.emptyNote}>{estimate.siteReason}</p>}
         {estimate.items.length > 0 ? (
           <div className={styles.accordionContent}>
             <div className={hasRefData ? styles.accordionTableHeader : styles.accordionTableHeaderNoRef}>
               <span>항목</span>
               <span>예상 범위</span>
-              {hasRefData && <span>참조</span>}
+              {hasRefData && <span>참고한 견적 건수</span>}
             </div>
             <div className={styles.accordionDivider} />
 
@@ -78,10 +68,21 @@ const AccordionItem = ({ estimate }: { estimate: ProcessEstimateDisplay }) => {
               <div key={item.name} className={styles.accordionRow}>
                 <div className={hasRefData ? styles.accordionRowContent : styles.accordionRowContentNoRef}>
                   <span>{item.name}</span>
-                  <span>{item.range}</span>
+                  <span className={styles.itemValues}>
+                    {item.entries.map((entry, index) => (
+                      <span key={index}>{formatRange(entry.amount_range.최소, entry.amount_range.최대)}</span>
+                    ))}
+                  </span>
                   {hasRefData && (
-                    <span className={item.refCount >= 5 ? styles.refCountGreen : styles.refCountOrange}>
-                      {item.refCount}건{item.refCount < 5 ? ' ⚠' : ''}
+                    <span className={styles.itemValues}>
+                      {item.entries.map((entry, index) => (
+                        <span
+                          key={index}
+                          className={(entry.등장_사례_수 ?? 0) >= 5 ? styles.refCountGreen : styles.refCountOrange}
+                        >
+                          {entry.등장_사례_수 == null ? '별도 산정' : `${entry.등장_사례_수}건`}
+                        </span>
+                      ))}
                     </span>
                   )}
                 </div>
@@ -89,12 +90,12 @@ const AccordionItem = ({ estimate }: { estimate: ProcessEstimateDisplay }) => {
               </div>
             ))}
           </div>
-        ) : (
+        ) : !estimate.siteReason ? (
           <p className={styles.emptyNote}>
             {estimate.insufficientData ? '참고할 사례가 부족해 금액을 산출하지 못했어요.' : '상세 항목 준비 중입니다.'}
           </p>
-        )}
-      </div>
+        ) : null}
+      </Collapsible>
     </div>
   );
 };
@@ -120,13 +121,13 @@ const LockedAccordionItem = ({ process, loginHref }: { process: EstimateLockedPr
         <LockedValue className={styles.accordionAmount} />
       </button>
 
-      <div className={`${styles.accordionBody}${isOpen ? ` ${styles.accordionBodyOpen}` : ''}`} inert={!isOpen}>
+      <Collapsible open={isOpen} className={styles.accordionBody} lazy={false}>
         <LockedArea href={loginHref} label={`로그인하고 ${process.name} 세부 견적 보기`}>
           <div className={styles.accordionContent}>
             <div className={styles.accordionTableHeader}>
               <span>항목</span>
               <span>예상 범위</span>
-              <span>참조</span>
+              <span>참고한 견적 건수</span>
             </div>
             <div className={styles.accordionDivider} />
             {LOCKED_NAME_WIDTHS.slice(0, rowCount).map((width) => (
@@ -147,14 +148,14 @@ const LockedAccordionItem = ({ process, loginHref }: { process: EstimateLockedPr
             ))}
           </div>
         </LockedArea>
-      </div>
+      </Collapsible>
     </div>
   );
 };
 
 // ─────────── 총 견적 배너 ───────────
 
-const TotalBanner = ({ result }: { result: EstimateResultData }) => {
+const TotalBanner = ({ result, lock }: { result: EstimateResultData; lock?: EstimateResultLock }) => {
   const total = result.총_견적_범위;
   return (
     <div className={styles.totalBanner}>
@@ -162,11 +163,13 @@ const TotalBanner = ({ result }: { result: EstimateResultData }) => {
         <span className={styles.bannerSubtitle}>총 예상 견적 범위 (부가세 별도)</span>
         {total ? (
           <span className={styles.bannerAmount}>{formatRange(total.최소, total.최대)}</span>
-        ) : (
+        ) : lock && !Object.keys(result.현장_견적_필요 ?? {}).length ? (
           <LockedValue width="8em" className={styles.bannerAmount} />
+        ) : (
+          <span className={styles.bannerPending}>현장 견적 확인 후 총액 안내</span>
         )}
       </div>
-      {result.참고_사례_수 > 0 && <span className={styles.bannerRef}>{result.참고_사례_수}건 참고</span>}
+      {result.참고_사례_수 > 0 && <span className={styles.bannerRef}>참고한 견적 {result.참고_사례_수}건</span>}
     </div>
   );
 };
@@ -176,14 +179,14 @@ const TotalBanner = ({ result }: { result: EstimateResultData }) => {
 const ProcessTotalTable = ({ result, lock }: { result: EstimateResultData; lock?: EstimateResultLock }) => {
   const ranges = result.공종별_단가_범위;
   // 잠금 모드에서는 공개된 공정만 금액이 오므로, 선택 순서대로 잠긴 공정 자리도 함께 그린다.
-  const rows = lock
-    ? result.선택_공종
-        .filter((name) => ranges[name] || lock.lockedProcesses.some((p) => p.name === name && p.priced))
-        .map((name) => ({ name, range: ranges[name] ? formatRange(ranges[name].최소, ranges[name].최대) : null }))
-    : Object.entries(ranges).map(([processName, range]) => ({
-        name: processName,
-        range: formatRange(range.최소, range.최대),
-      }));
+  const site = result.현장_견적_필요 ?? {};
+  const names = [...new Set([...result.선택_공종, ...Object.keys(ranges)])];
+  const rows = names
+    .filter((name) => ranges[name] || site[name] || lock?.lockedProcesses.some((p) => p.name === name && p.priced))
+    .map((name) => ({
+      name,
+      range: site[name] ? '현장 견적 필요' : ranges[name] ? formatRange(ranges[name].최소, ranges[name].최대) : null,
+    }));
   const total = result.총_견적_범위;
 
   return (
@@ -208,11 +211,13 @@ const ProcessTotalTable = ({ result, lock }: { result: EstimateResultData; lock?
         <div className={styles.totalRow}>
           <div className={styles.totalDivider} />
           <div className={styles.totalContent}>
-            <span className={styles.totalLabel}>보정 후 합계</span>
+            <span className={styles.totalLabel}>공사 조건을 반영한 총액</span>
             {total ? (
               <span className={styles.totalValue}>{formatRange(total.최소, total.최대)}</span>
-            ) : (
+            ) : lock && !Object.keys(site).length ? (
               <LockedValue className={styles.totalValue} />
+            ) : (
+              <span className={styles.totalValue}>현장 견적 필요</span>
             )}
           </div>
         </div>
@@ -229,6 +234,8 @@ interface SummaryPanelProps {
   areaLabel: string;
   roomLabel: string;
   buildingAgeLabel: string;
+  materialGradeLabel: string;
+  inputDetails: Array<{ label: string; value: string }>;
   elevatorLabel: string;
   floorLabel: string;
   occupancyLabel: string;
@@ -247,6 +254,8 @@ const SummaryPanel = ({
   areaLabel,
   roomLabel,
   buildingAgeLabel,
+  materialGradeLabel,
+  inputDetails,
   elevatorLabel,
   floorLabel,
   occupancyLabel,
@@ -262,7 +271,7 @@ const SummaryPanel = ({
     { label: '시공 범위', value: `${modeLabel} (${processCount}개 공정)` },
     { label: '지역 / 공간', value: `${regionLabel} · ${spaceLabel}` },
     { label: '면적 / 방', value: `${areaLabel} / ${roomLabel}` },
-    { label: '연식 / 등급', value: `${buildingAgeLabel} / 중급` },
+    { label: '연식 / 등급', value: `${buildingAgeLabel} / ${materialGradeLabel}` },
     { label: '철거 / 거주', value: `${demolitionLabel} / ${occupancyLabel}` },
     { label: '층수 / EV', value: `${floorLabel} / ${elevatorLabel}` },
   ];
@@ -288,13 +297,27 @@ const SummaryPanel = ({
           ))}
         </div>
 
+        {inputDetails.length > 0 && (
+          <div className={styles.summaryRows}>
+            <span className={styles.processTotalTitle}>선택한 시공 조건</span>
+            {inputDetails.map(({ label, value }) => (
+              <div key={label} className={styles.detailCondition}>
+                <strong>{label}</strong>
+                <span>{value}</span>
+              </div>
+            ))}
+          </div>
+        )}
         {corrections.length > 0 && (
           <div className={styles.correctionBox}>
-            <span className={styles.correctionTitle}>적용된 보정</span>
+            <span className={styles.correctionTitle}>금액에 반영한 공사 조건</span>
+            <p className={styles.correctionItem}>
+              비슷한 견적 사례에 우리 집의 면적·자재·현장 조건을 반영해 예상 비용을 조정했어요.
+            </p>
             <div className={styles.correctionItems}>
               {corrections.map((c) => (
                 <span key={c} className={styles.correctionItem}>
-                  {c}
+                  {c.replaceAll('지방', '비수도권')}
                 </span>
               ))}
             </div>
@@ -318,8 +341,9 @@ export interface EstimateResultViewProps {
   actions?: ReactNode;
 }
 
-export const EstimateResultView = ({ input, result, lock, onEdit, actions }: EstimateResultViewProps) => {
-  const regionLabel = input.지역 || '-';
+export const EstimateResultView = ({ input, result: rawResult, lock, onEdit, actions }: EstimateResultViewProps) => {
+  const result = verifiedEstimateResult(input, rawResult);
+  const regionLabel = input.지역 === '지방' ? '비수도권' : input.지역 || '-';
   const spaceLabel = input.공간유형 || '-';
   const areaLabel = input.평수 ? `${input.평수}평` : '-';
   const roomLabel = input.방개수 ? `${input.방개수}개` : '-';
@@ -331,6 +355,42 @@ export const EstimateResultView = ({ input, result, lock, onEdit, actions }: Est
   const processCount = input.공종.length;
   const demolitionLabel = input.철거여부;
 
+  const inputDetails = [
+    ...(input.도배
+      ? [
+          {
+            label: '도배',
+            value: `${input.도배.도배지종류} · ${input.도배.범위.join(', ')} · 초배 ${input.도배.초배포함}`,
+          },
+        ]
+      : []),
+    ...(input.마루
+      ? [{ label: '바닥', value: `${input.마루.자재종류} · ${input.마루.범위} · 철거 ${input.마루.철거여부}` }]
+      : []),
+    ...(input.욕실
+      ? [
+          {
+            label: '욕실',
+            value: `${input.욕실.개수}개 · ${input.욕실.크기} · ${input.욕실.시공범위 ?? '전면 리모델링'} · ${input.욕실.타일상세 ? '타일 상세 지정' : `타일 ${input.욕실.타일등급}`} · 방수 ${input.욕실.방수포함}`,
+          },
+        ]
+      : []),
+    ...(input.주방 ? [{ label: '주방', value: `싱크대 ${input.주방.싱크대형태}` }] : []),
+  ];
+
+  if (input.도배?.상세범위) {
+    inputDetails.push(
+      ...input.도배.상세범위.map((row) => ({ label: `도배 · ${row.공간}`, value: `${row.시공면} · ${row.면적_m2}㎡` }))
+    );
+  }
+  if (input.욕실?.타일상세) {
+    const tile = input.욕실.타일상세;
+    inputDetails.push({
+      label: '타일 상세',
+      value: `${tile.재질} · ${tile.규격}mm · ${tile.원산지} · ${tile.면적_m2}㎡`,
+    });
+  }
+
   const insufficientNames = result.데이터_부족_공종 ?? [];
   const selectionOnlyNames = input.공종.filter(
     (name) => SELECTION_ONLY_KO.has(name) && !insufficientNames.includes(name)
@@ -341,8 +401,13 @@ export const EstimateResultView = ({ input, result, lock, onEdit, actions }: Est
     const lineItems = result.공종별_항목_명세[processName] ?? [];
     return {
       processName,
-      totalRange: rangeData ? formatRange(rangeData.최소, rangeData.최대) : '-',
-      items: buildDisplayItems(lineItems),
+      totalRange: result.현장_견적_필요?.[processName]
+        ? '현장 견적 필요'
+        : rangeData
+          ? formatRange(rangeData.최소, rangeData.최대)
+          : '-',
+      siteReason: result.현장_견적_필요?.[processName],
+      items: groupEstimateItems(lineItems),
       insufficientData: insufficientNames.includes(processName),
     };
   });
@@ -356,6 +421,8 @@ export const EstimateResultView = ({ input, result, lock, onEdit, actions }: Est
           areaLabel={areaLabel}
           roomLabel={roomLabel}
           buildingAgeLabel={buildingAgeLabel}
+          materialGradeLabel={input.자재등급 || '-'}
+          inputDetails={inputDetails}
           elevatorLabel={elevatorLabel}
           floorLabel={floorLabel}
           occupancyLabel={occupancyLabel}
@@ -369,7 +436,7 @@ export const EstimateResultView = ({ input, result, lock, onEdit, actions }: Est
         />
 
         <div className={styles.rightPanel}>
-          <TotalBanner result={result} />
+          <TotalBanner result={result} lock={lock} />
 
           {selectionOnlyNames.length > 0 && (
             <div className={styles.selectionOnlyNotice}>
@@ -390,10 +457,13 @@ export const EstimateResultView = ({ input, result, lock, onEdit, actions }: Est
 
           <div className={styles.detailSection}>
             <span className={styles.detailTitle}>공정별 세부 견적</span>
+            <p className={styles.infoText}>
+              각 항목의 예상 비용과 참고한 견적 건수예요. 같은 항목에 금액이 여러 개면 각각의 내역을 함께 표시해요.
+            </p>
             <div className={styles.accordionList}>
               {accordionItems.map((estimate) => {
                 const locked = lock?.lockedProcesses.find((p) => p.name === estimate.processName);
-                return locked && lock ? (
+                return locked && lock && !estimate.siteReason ? (
                   <LockedAccordionItem key={estimate.processName} process={locked} loginHref={lock.loginHref} />
                 ) : (
                   <AccordionItem key={estimate.processName} estimate={estimate} />

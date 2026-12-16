@@ -1,10 +1,14 @@
 import { style } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
+import { motion } from '../../styles/motion';
+import { riseIn } from '../../styles/motion.css';
 import { media } from '../../styles/responsive';
 import { vars } from '../../styles/tokens.css';
 
 export const cardRecipe = recipe({
   base: {
+    animation: `${riseIn} ${motion.enter} ${motion.ease} both`,
+    selectors: { '&:nth-child(2)': { animationDelay: '45ms' }, '&:nth-child(3)': { animationDelay: '90ms' } },
     '@media': { [media.compact]: { padding: '12px', minWidth: 0 } },
     display: 'inline-flex',
     flexDirection: 'column',
@@ -55,24 +59,24 @@ export const content = style({
 
 export const label = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: vars.typography.fontSize.md,
   fontWeight: vars.typography.fontWeight.regular,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   color: vars.color.neutral.n500,
 });
 
 export const labelHighlight = style([
   label,
   {
-    fontSize: vars.typography.fontSize.xs,
+    fontSize: vars.typography.fontSize.sm,
   },
 ]);
 
 export const value = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.lg,
+  fontSize: '24px',
   fontWeight: vars.typography.fontWeight.extraBold,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   letterSpacing: '-0.2px',
   color: vars.color.neutral.n900,
   opacity: 0.8,
@@ -88,8 +92,8 @@ export const valueHighlight = style([
 
 export const description = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xxs,
+  fontSize: vars.typography.fontSize.sm,
   fontWeight: vars.typography.fontWeight.regular,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   color: vars.color.neutral.n500,
 });

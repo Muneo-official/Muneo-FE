@@ -18,10 +18,10 @@ export const card = style({
 
 export const cardTitle = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const fields = style({
@@ -63,9 +63,9 @@ export const fieldGroupFixed = style({
 
 export const label = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n600,
-  lineHeight: 'normal',
-  letterSpacing: '-0.112px',
+  lineHeight: 1.6,
+  letterSpacing: '-0.02em',
 });

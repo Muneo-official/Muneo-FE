@@ -1,7 +1,6 @@
 'use client';
 
-import { ArrowLeftMdIcon, Button } from '@muneo/design-system';
-import Link from 'next/link';
+import { enterMotion, ArrowLeftMdIcon, Button } from '@muneo/design-system';
 import { useEffect, useRef } from 'react';
 import { type EstimatePreview, generateTrialEstimate } from '@/api/trial';
 import { EstimateDisclaimer } from '@/app/(main)/estimate/_components/EstimateDisclaimer/EstimateDisclaimer';
@@ -16,6 +15,7 @@ import { useEstimateStore } from '@/app/(main)/estimate/_store/estimateStore';
 import { mapToApiPayload } from '@/app/(main)/estimate/_utils/mapToApiPayload';
 import * as pageStyles from '@/app/(main)/estimate/page.css';
 import { PendingLinkLabel } from '@/components/PendingLinkLabel';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { getLoginHref } from '@/lib/authRedirect';
 import { useTrialResultPath } from '../_components/GuestShell';
 import { TrialActionBar } from '../_components/TrialActionBar';
@@ -123,7 +123,9 @@ export const TrialEstimate = () => {
           </TrialNotice>
         )}
         <StepIndicator currentStep={result ? 4 : step} />
-        {renderBody()}
+        <div key={result ? 'result' : step} className={enterMotion}>
+          {renderBody()}
+        </div>
       </div>
     </div>
   );

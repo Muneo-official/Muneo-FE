@@ -68,7 +68,7 @@ export const mapToApiPayload = (
     공간유형: step1.spaceType ?? '',
     평수: step1.area ?? 0,
     방개수: step1.roomCount ? parseRoomCount(step1.roomCount) : 0,
-    지역: step1.region ?? '',
+    지역: step1.region === '비수도권' ? '지방' : (step1.region ?? ''),
     건물연식: step3.buildingAge ? normalizeBuildingAge(step3.buildingAge) : '',
     자재등급: '중급',
     철거여부: hasDemolition ? '있음' : '없음',
@@ -84,6 +84,8 @@ export const mapToApiPayload = (
     let 범위: string[];
     if (wp.wallpaperScope === '부분 도배') {
       범위 = wp.partialRooms ?? [];
+    } else if (wp.wallpaperScope === '천장만') {
+      범위 = ['천장'];
     } else if (wp.wallpaperScope === '벽면만') {
       범위 = ['벽면'];
     } else {
@@ -93,6 +95,17 @@ export const mapToApiPayload = (
       범위,
       도배지종류: wp.wallpaperType ?? '',
       초배포함: wp.underpaperWork === '포함' ? '있음' : wp.underpaperWork === '미포함' ? '없음' : '모름',
+      ...(wp.wallpaperScope === '부분 도배'
+        ? {
+            상세범위: (wp.partialRooms ?? []).map((room) => ({
+              공간: room,
+              시공면: wp.partialAreas?.[room]?.surface ?? '벽면+천장',
+              면적_m2: wp.partialAreas?.[room]?.area ?? 0,
+            })),
+          }
+        : wp.wallpaperScope === '벽면만' || wp.wallpaperScope === '천장만'
+          ? { 상세범위: [{ 공간: '전체 공간', 시공면: wp.wallpaperScope, 면적_m2: wp.surfaceArea ?? 0 }] }
+          : {}),
     };
   }
 
@@ -121,9 +134,20 @@ export const mapToApiPayload = (
           : 1,
       크기: bt.bathroomSize ? stripParens(bt.bathroomSize) : '',
       도기교체: hasSanitaryWare ? '있음' : '없음',
-      방수포함: '있음',
+      방수포함: bt.bathroomScope === '타일 교체' ? '없음' : '있음',
       욕조샤워부스: hasShowerbooth ? '있음' : '없음',
       타일등급: bt.bathroomTileGrade ? stripParens(bt.bathroomTileGrade) : '',
+      ...(bt.bathroomScope ? { 시공범위: bt.bathroomScope } : {}),
+      ...(bt.tileDetailsEnabled && bt.tileMaterial && bt.tileDimension && bt.tileOrigin
+        ? {
+            타일상세: {
+              재질: bt.tileMaterial,
+              규격: bt.tileDimension,
+              원산지: bt.tileOrigin,
+              면적_m2: bt.tileArea ?? 0,
+            },
+          }
+        : {}),
     };
   }
 

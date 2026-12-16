@@ -1,6 +1,7 @@
 import { CircleWarningIcon } from '@muneo/design-system';
 import { type DiagnosisStatus } from '@/api/analyze';
 import { LockedBar } from '@/components/Locked/Locked';
+import { diagnosisTitle, distinctDescription } from '../../_lib/diagnosisDisplay';
 import { type DiagnosisItemData } from '../../_types/analysis.types';
 import * as styles from './DiagnosisItem.css';
 
@@ -22,8 +23,8 @@ export const DiagnosisItem = ({ item }: DiagnosisItemProps) => {
     <div id={`diagnosis-item-${item.id}`} tabIndex={-1} className={styles.item}>
       <span className={`${styles.badge} ${style.badge}`}>{item.status}</span>
       <div className={styles.texts}>
-        <span className={styles.title}>{item.title}</span>
-        {item.description && <span className={styles.description}>{item.description}</span>}
+        <span className={styles.title}>{diagnosisTitle(item)}</span>
+        {distinctDescription(item) && <span className={styles.description}>{distinctDescription(item)}</span>}
         {item.actionNote && (
           <span className={`${styles.actionNote} ${style.actionNote}`}>
             <CircleWarningIcon width={16} height={16} />

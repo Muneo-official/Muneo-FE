@@ -32,13 +32,13 @@ export const guide = style({
   '@media': { [media.mobile]: { padding: '24px 20px' } },
 });
 export const label = style({
-  fontSize: '13px',
+  fontSize: '15px',
   fontWeight: 600,
   color: vars.color.brand.secondary,
   marginBottom: '8px',
 });
 export const guideTitle = style({
-  fontSize: '21px',
+  fontSize: '23px',
   fontWeight: 700,
   color: vars.color.neutral.n900,
   lineHeight: 1.5,
@@ -63,19 +63,19 @@ export const number = style({
   background: '#f1edfc',
   color: vars.color.brand.secondary,
   borderRadius: '50%',
-  fontSize: '13px',
+  fontSize: '15px',
   fontWeight: 600,
 });
-export const stepTitle = style({ fontSize: '16px', fontWeight: 600, lineHeight: 1.7, color: vars.color.neutral.n700 });
+export const stepTitle = style({ fontSize: '18px', fontWeight: 600, lineHeight: 1.7, color: vars.color.neutral.n700 });
 export const description = style({
-  fontSize: '14px',
+  fontSize: '16px',
   lineHeight: 1.8,
   color: vars.color.neutral.n600,
   marginTop: '4px',
   wordBreak: 'keep-all',
 });
 export const note = style({
-  fontSize: '13px',
+  fontSize: '15px',
   color: vars.color.neutral.n500,
   lineHeight: 1.8,
   textAlign: 'center',

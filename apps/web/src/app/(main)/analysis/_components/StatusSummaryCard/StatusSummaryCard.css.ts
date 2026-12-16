@@ -27,7 +27,7 @@ export const iconWrapper = style({
   alignItems: 'center',
   justifyContent: 'center',
   flexShrink: 0,
-  fontSize: '18px',
+  fontSize: '20px',
 });
 
 export const texts = style({
@@ -38,28 +38,28 @@ export const texts = style({
 
 export const sublabel = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n500,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'nowrap',
 });
 
 export const count = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: '24px',
+  fontSize: '26px',
   fontWeight: vars.typography.fontWeight.extraBold,
   color: vars.color.neutral.n900,
-  letterSpacing: '-0.24px',
+  letterSpacing: '-0.02em',
   opacity: 0.8,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const hint = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: '10px',
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n400,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'nowrap',
 });

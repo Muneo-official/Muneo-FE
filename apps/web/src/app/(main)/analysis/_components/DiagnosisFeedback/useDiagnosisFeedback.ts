@@ -158,6 +158,7 @@ export const useDiagnosisFeedback = (reportId?: string) => {
           setDraft((current) => ({ ...current, comment: current.comment.trim() }));
           setPersisted(Boolean(reportId));
           setSubmitted(true);
+          return true;
         }
       }
     } catch (cause) {

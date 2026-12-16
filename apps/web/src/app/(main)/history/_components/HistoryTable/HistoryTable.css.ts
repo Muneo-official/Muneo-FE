@@ -23,8 +23,8 @@ export const table = style({
 
 export const colId = style({ width: '6%' });
 export const colDate = style({ width: '12%' });
-export const colAnalysisType = style({ width: '14%' });
-export const colConstructionType = style({ width: '38%' });
+export const colAnalysisType = style({ width: '20%' });
+export const colConstructionType = style({ width: '32%' });
 export const colRisk = style({ width: '17%' });
 export const colStatus = style({ width: '13%' });
 
@@ -35,7 +35,7 @@ export const thead = style({
 export const th = style({
   padding: '12px 16px 12px 0',
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n400,
   textAlign: 'left',
@@ -61,7 +61,7 @@ export const tr = style({
 export const td = style({
   padding: '18px 16px 18px 0',
   fontFamily: vars.typography.fontFamily,
-  fontSize: '13px',
+  fontSize: '15px',
   fontWeight: vars.typography.fontWeight.regular,
   color: '#374151',
   verticalAlign: 'middle',
@@ -73,14 +73,14 @@ export const td = style({
 export const tdAnalysisType = style([
   td,
   {
-    fontSize: vars.typography.fontSize.xs,
+    fontSize: '14px',
     fontWeight: vars.typography.fontWeight.semiBold,
-    letterSpacing: '-0.096px',
+    letterSpacing: '-0.02em',
   },
 ]);
 
-export const riskDanger = style({ color: '#ef4444', fontSize: '12px' });
-export const riskWarning = style({ color: '#f59e0b', fontSize: '12px' });
+export const riskDanger = style({ color: '#ef4444', fontSize: '14px' });
+export const riskWarning = style({ color: '#f59e0b', fontSize: '14px' });
 export const riskNone = style({ color: '#9ca3af' });
 export const statusComplete = style({ color: '#10b981' });
 export const statusInProgress = style({ color: '#f59e0b' });
@@ -90,7 +90,7 @@ export const emptyRow = style({
   textAlign: 'center',
   padding: '48px 0',
   fontFamily: vars.typography.fontFamily,
-  fontSize: '13px',
+  fontSize: '15px',
   color: vars.color.neutral.n400,
 });
 
@@ -99,3 +99,20 @@ export const tableScroll = style({
   overflowX: 'auto',
   overscrollBehaviorX: 'contain',
 });
+
+export const vendor = style({
+  display: 'block',
+  fontSize: '16px',
+  fontWeight: 600,
+  whiteSpace: 'normal',
+  overflowWrap: 'anywhere',
+});
+export const context = style({
+  display: 'block',
+  marginTop: '4px',
+  color: vars.color.neutral.n500,
+  fontSize: '14px',
+  whiteSpace: 'normal',
+});
+
+export const riskDuplicate = style({ color: vars.color.semantic.info, fontSize: '14px' });

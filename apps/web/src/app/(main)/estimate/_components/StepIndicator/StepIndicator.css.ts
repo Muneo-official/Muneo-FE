@@ -1,4 +1,4 @@
-import { media, vars } from '@muneo/design-system';
+import { media, motion, vars } from '@muneo/design-system';
 import { style } from '@vanilla-extract/css';
 
 export const container = style({
@@ -26,6 +26,7 @@ export const stepItemWide = style([
 ]);
 
 export const circle = style({
+  transition: `background-color ${motion.panel} ease, transform ${motion.panel} ${motion.ease}, box-shadow ${motion.panel} ease`,
   width: '28px',
   height: '28px',
   borderRadius: '50%',
@@ -47,6 +48,8 @@ export const circleActive = style([
   circle,
   {
     backgroundColor: '#8455DF',
+    transform: 'scale(1.08)',
+    boxShadow: '0 0 0 4px rgba(132,85,223,0.1)',
     border: 'none',
   },
 ]);
@@ -59,10 +62,10 @@ export const circleCompleted = style([
 ]);
 
 export const stepNumber = style({
-  fontSize: vars.typography.fontSize.xxs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   textAlign: 'center',
 });
 
@@ -71,12 +74,12 @@ export const stepNumberActive = style([stepNumber, { color: vars.color.white }])
 
 export const stepLabel = style({
   '@media': {
-    [media.mobile]: { fontSize: '10px', whiteSpace: 'normal' },
+    [media.mobile]: { fontSize: '14px', whiteSpace: 'normal' },
   },
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   textAlign: 'center',
   whiteSpace: 'nowrap',
 });
@@ -86,6 +89,7 @@ export const stepLabelActive = style([stepLabel, { color: '#4E23A9' }]);
 export const stepLabelCompleted = style([stepLabel, { color: vars.color.semantic.success }]);
 
 export const connector = style({
+  transition: `background-color ${motion.panel} ease`,
   '@media': {
     [media.compact]: { width: 'auto', flex: 1, minWidth: '8px', flexShrink: 1 },
   },

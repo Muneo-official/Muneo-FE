@@ -1,82 +1,90 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-interface ViewTransition {
-  readonly ready: Promise<void>;
-  readonly finished: Promise<void>;
+interface NavigateOptions {
+  replace?: boolean;
+  scroll?: boolean;
 }
 
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (callback: () => void | Promise<void>) => ViewTransition;
+export const canAnimateNavigation = (href: string) => {
+  if (
+    typeof document.startViewTransition !== 'function' ||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return false;
+  }
+  const target = new URL(href, window.location.href);
+  return target.origin === window.location.origin && target.pathname !== window.location.pathname;
 };
 
-/**
- * 목적지 렌더가 끝내 커밋되지 않아도(같은 경로로 push, 미들웨어 리다이렉트 등)
- * 화면이 얼어붙지 않도록 트랜지션을 강제로 종료시키는 상한(ms).
- */
-const NAVIGATION_TIMEOUT_MS = 2000;
-
+/** 목적지 렌더 또는 링크 언마운트까지 기다린 뒤 새 화면을 캡처한다. */
 export const useViewTransitionRouter = () => {
   const router = useRouter();
   const pathname = usePathname();
-
-  // startViewTransition 콜백이 반환한 Promise의 resolve. 네비게이션이 커밋되면 호출한다.
+  const [pending, setPending] = useState(false);
   const pendingResolveRef = useRef<(() => void) | null>(null);
+  const generation = useRef(0);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const settlePending = useCallback(() => {
     if (timeoutRef.current !== null) {
       clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
     }
+    timeoutRef.current = null;
     const resolve = pendingResolveRef.current;
     pendingResolveRef.current = null;
     resolve?.();
+    setPending(false);
   }, []);
 
-  // pathname이 바뀌면(목적지 route가 커밋되면) 대기 중인 트랜지션을 종료해 실제 전환 애니메이션을 태운다.
   useEffect(() => {
     settlePending();
   }, [pathname, settlePending]);
-
-  // 언마운트 시 남은 타이머 정리.
   useEffect(
     () => () => {
-      if (timeoutRef.current !== null) {
-        clearTimeout(timeoutRef.current);
-      }
+      generation.current += 1;
+      settlePending();
     },
-    []
+    [settlePending]
   );
 
   const push = useCallback(
-    (href: string) => {
-      const doc = document as ViewTransitionDocument;
-
-      if (typeof doc.startViewTransition !== 'function') {
-        router.push(href);
+    (href: string, options: NavigateOptions = {}) => {
+      const navigate = () =>
+        options.replace
+          ? router.replace(href, { scroll: options.scroll })
+          : options.scroll === undefined
+            ? router.push(href)
+            : router.push(href, { scroll: options.scroll });
+      if (!canAnimateNavigation(href)) {
+        navigate();
         return;
       }
-
-      // 직전 트랜지션이 아직 대기 중이면(빠른 연속 클릭 등) 먼저 풀어준다.
       settlePending();
-
-      const transition = doc.startViewTransition(
+      const id = ++generation.current;
+      setPending(true);
+      const transition = document.startViewTransition(
         () =>
           new Promise<void>((resolve) => {
+            if (id !== generation.current) {
+              resolve();
+              return;
+            }
             pendingResolveRef.current = resolve;
-            timeoutRef.current = setTimeout(settlePending, NAVIGATION_TIMEOUT_MS);
-            router.push(href);
+            // 느린 요청·리다이렉트에서도 스냅샷이 화면을 붙잡지 않도록 상한을 둔다.
+            timeoutRef.current = setTimeout(settlePending, 900);
+            navigate();
           })
       );
-
-      // 스트리밍 네비게이션(Suspense·RSC) 도중 트랜지션이 중단되면 ready가 reject되며
-      // "InvalidStateError: Transition was aborted"가 unhandled rejection으로 뜬다. 조용히 정리한다.
-      transition.ready.catch(() => {
-        settlePending();
-      });
+      const settleCurrent = () => {
+        if (id === generation.current) {
+          settlePending();
+        }
+      };
+      void transition.ready.catch(settleCurrent);
+      void transition.finished.catch(settleCurrent);
     },
     [router, settlePending]
   );
@@ -87,6 +95,5 @@ export const useViewTransitionRouter = () => {
     },
     [router]
   );
-
-  return { push, prefetch };
+  return { push, prefetch, pending };
 };

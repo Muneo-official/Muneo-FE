@@ -14,7 +14,7 @@ export const account = style({
 
 export const accountText = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: '13px',
+  fontSize: '15px',
   fontWeight: vars.typography.fontWeight.medium,
   color: vars.color.neutral.n700,
   lineHeight: 1.5,

@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/Motion/Reveal';
 import { FaqSection } from '../_components/FaqSection/FaqSection';
 import { HeroSection } from '../_components/HeroSection/HeroSection';
 import { ServicesSection } from '../_components/ServicesSection/ServicesSection';
@@ -9,10 +10,18 @@ const Home = () => {
   return (
     <main className={styles.main}>
       <HeroSection />
-      <ServicesSection />
-      <UsageGuideSection />
-      <FaqSection />
-      <StartSection />
+      <Reveal>
+        <ServicesSection />
+      </Reveal>
+      <Reveal>
+        <UsageGuideSection />
+      </Reveal>
+      <Reveal>
+        <FaqSection />
+      </Reveal>
+      <Reveal>
+        <StartSection />
+      </Reveal>
     </main>
   );
 };

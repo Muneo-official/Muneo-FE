@@ -1,10 +1,10 @@
 'use client';
 
 import { Button, Sidebar, type SidebarNavId } from '@muneo/design-system';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
 import * as mainStyles from '@/app/(main)/layout.css';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { useViewTransitionRouter } from '@/hooks/useViewTransitionRouter';
 import { getLoginHref, getSignupHref } from '@/lib/authRedirect';
 import * as styles from './GuestShell.css';
@@ -26,7 +26,6 @@ export const useTrialResultPath = (path: string | null) => {
 /** 로그인 후 화면과 같은 사이드바 레이아웃. 회원 전용 메뉴는 로그인으로 안내한다. */
 export const GuestShell = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
-  const router = useRouter();
   const { push, prefetch } = useViewTransitionRouter();
   const [resultPath, setResultPath] = useState<string | null>(null);
   const activeItem: SidebarNavId = pathname.startsWith('/try/analysis') ? 'risk' : 'estimate';
@@ -38,7 +37,7 @@ export const GuestShell = ({ children }: { children: ReactNode }) => {
       push(trialPath);
       return;
     }
-    router.push(id === 'home' ? '/' : getLoginHref(MEMBER_PATHS[id] ?? '/home'));
+    push(id === 'home' ? '/' : getLoginHref(MEMBER_PATHS[id] ?? '/home'));
   };
 
   return (

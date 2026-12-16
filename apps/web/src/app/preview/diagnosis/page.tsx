@@ -1,10 +1,10 @@
 import { type Metadata } from 'next';
-import Link from 'next/link';
 import { StartActions } from '@/app/(landing)/_components/StartActions/StartActions';
 import { DiagnosisFeedback } from '@/app/(main)/analysis/_components/DiagnosisFeedback/DiagnosisFeedback';
 import { DiagnosisInsights } from '@/app/(main)/analysis/_components/DiagnosisInsights/DiagnosisInsights';
 import { ProcessSection } from '@/app/(main)/analysis/_components/ProcessSection/ProcessSection';
 import { type DiagnosisResult } from '@/app/(main)/analysis/_types/analysis.types';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import * as styles from './page.css';
 
 export const metadata: Metadata = { title: '견적서 진단 결과 예시', robots: { index: false, follow: false } };
@@ -57,7 +57,9 @@ export default function DiagnosisPreviewPage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/">← 문어 홈으로</Link>
+        <Link href="/" className={styles.backLink}>
+          문어 홈으로
+        </Link>
         <p className={styles.badge}>진단 결과 예시 · 실제 고객 자료가 아닙니다</p>
         <h1 className={styles.title}>견적서를 확인하면, 이런 내용을 알 수 있어요</h1>
         <p>누락·중복·불명확한 항목과 업체에 확인할 질문을 살펴보세요. 실제 결과는 견적서에 따라 달라요.</p>

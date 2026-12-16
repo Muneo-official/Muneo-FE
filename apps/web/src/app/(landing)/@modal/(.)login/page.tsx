@@ -13,12 +13,12 @@ const LoginModalPage = () => {
   const handleClose = useCallback(() => router.back(), [router]);
   const handleSignUp = useCallback(() => router.replace(getSignupHref(getCurrentReturnPath())), [router]);
 
-  const { dialogRef, backdropProps } = useModalBackdrop(handleClose);
+  const { dialogRef, backdropProps, dismiss } = useModalBackdrop(handleClose);
 
   return (
     <div className={styles.backdrop} {...backdropProps}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="로그인" className={styles.modalWrapper}>
-        <LoginSection onLogoClick={handleClose} onClose={handleClose} onSignUp={handleSignUp} />
+        <LoginSection onLogoClick={dismiss} onClose={dismiss} onSignUp={handleSignUp} />
       </div>
     </div>
   );

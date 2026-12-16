@@ -1,7 +1,6 @@
 'use client';
 
-import { Button } from '@muneo/design-system';
-import Link from 'next/link';
+import { enterMotion, Button } from '@muneo/design-system';
 import { useEffect, useMemo } from 'react';
 import { type AnalysisPreview, analyzeTrial } from '@/api/trial';
 import { AnalysisLoadingScreen } from '@/app/(main)/analysis/_components/AnalysisLoadingScreen/AnalysisLoadingScreen';
@@ -13,6 +12,7 @@ import { mapApiReportToDiagnosisResult } from '@/app/(main)/analysis/_lib/mapApi
 import { useAnalysisStore } from '@/app/(main)/analysis/_store/analysisStore';
 import * as styles from '@/app/(main)/analysis/page.css';
 import { PendingLinkLabel } from '@/components/PendingLinkLabel';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { getLoginHref } from '@/lib/authRedirect';
 import { useTrialResultPath } from '../_components/GuestShell';
 import { TrialActionBar } from '../_components/TrialActionBar';
@@ -94,24 +94,26 @@ export const TrialAnalysis = () => {
             {error}
           </p>
         )}
-        {result ? (
-          <TrialDiagnosisResult preview={result} onEdit={edit} />
-        ) : (
-          <>
-            <TrialNotice>
-              진단은 실제 서비스와 같고, 공정 하나의 결과를 먼저 보여드려요. 견적서의 연락처·상세 주소는 가리고 올려
-              주세요.
-            </TrialNotice>
-            <div className={styles.pageHeader}>
-              <h1 className={styles.pageTitle}>견적서 진단</h1>
-              <p className={styles.pageSubtitle}>업체 견적서의 누락·중복·불분명 항목을 AI가 분석합니다.</p>
-            </div>
-            <div className={styles.inputLayout}>
-              <InputForm />
-              <UploadPanelContent onSubmit={submit} />
-            </div>
-          </>
-        )}
+        <div key={result ? 'result' : 'input'} className={enterMotion}>
+          {result ? (
+            <TrialDiagnosisResult preview={result} onEdit={edit} />
+          ) : (
+            <>
+              <TrialNotice>
+                진단은 실제 서비스와 같고, 공정 하나의 결과를 먼저 보여드려요. 견적서의 연락처·상세 주소는 가리고 올려
+                주세요.
+              </TrialNotice>
+              <div className={styles.pageHeader}>
+                <h1 className={styles.pageTitle}>견적서 진단</h1>
+                <p className={styles.pageSubtitle}>업체 견적서의 누락·중복·불분명 항목을 AI가 분석합니다.</p>
+              </div>
+              <div className={styles.inputLayout}>
+                <InputForm />
+                <UploadPanelContent onSubmit={submit} />
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

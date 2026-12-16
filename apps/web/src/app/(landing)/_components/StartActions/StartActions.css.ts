@@ -16,7 +16,7 @@ export const actions = style({
 });
 export const action = style({ display: 'flex', flexDirection: 'column', gap: '8px' });
 export const prompt = style({
-  fontSize: '13px',
+  fontSize: '15px',
   color: vars.color.neutral.n600,
   lineHeight: 1.5,
   wordBreak: 'keep-all',
@@ -24,12 +24,12 @@ export const prompt = style({
 export const button = style({
   width: '100%',
   minHeight: '52px',
-  fontSize: '15px',
+  fontSize: '17px',
   padding: '14px 12px',
   ':focus-visible': { outline: `2px solid ${vars.color.brand.primary}`, outlineOffset: '4px' },
 });
 export const note = style({
-  fontSize: '13px',
+  fontSize: '15px',
   lineHeight: 1.7,
   color: vars.color.neutral.n500,
   wordBreak: 'keep-all',

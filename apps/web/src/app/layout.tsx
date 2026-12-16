@@ -1,5 +1,5 @@
 import { lightTheme } from '@muneo/design-system';
-import '@muneo/design-system/styles/global.css';
+import { documentStyles } from '@muneo/design-system/styles/global.css';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { type Metadata, type Viewport } from 'next';
 import localFont from 'next/font/local';
@@ -82,7 +82,7 @@ const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html lang="ko" className={`${lightTheme} ${paperlogy.variable}`} data-scroll-behavior="smooth">
+    <html lang="ko" className={`${lightTheme} ${documentStyles} ${paperlogy.variable}`} data-scroll-behavior="smooth">
       <body>
         <QueryProvider>
           <ServiceAvailabilityProvider>{children}</ServiceAvailabilityProvider>

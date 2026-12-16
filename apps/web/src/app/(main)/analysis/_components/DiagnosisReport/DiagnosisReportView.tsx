@@ -33,7 +33,7 @@ export const DiagnosisReportView = ({ result, lock, className, children }: Diagn
   <div className={[styles.container, className].filter(Boolean).join(' ')}>
     <div className={styles.reportHeader}>
       <div className={styles.headerLeft}>
-        <h1 className={styles.reportTitle}>진단 레포트</h1>
+        <h1 className={styles.reportTitle}>견적서 진단 결과</h1>
         <span className={styles.reportMeta}>
           {result.vendorLabel} · {result.areaLabel} · 분석일 {result.analyzedAt}
         </span>
@@ -44,7 +44,7 @@ export const DiagnosisReportView = ({ result, lock, className, children }: Diagn
       <StatusCard
         variant="danger"
         icon={<TriangleWarningIcon width={24} height={24} />}
-        label="누락항목"
+        label="누락 항목"
         value={`${result.missingCount}건`}
         className={styles.summaryCard}
       />

@@ -1,13 +1,14 @@
 'use client';
 
 import { Button } from '@muneo/design-system';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { saveEstimate } from '@/api/estimate';
 import { type FullEstimateTrial } from '@/api/trial';
 import { useUser } from '@/app/(main)/_components/UserProvider/UserProvider';
 import { unlockReveal } from '@/components/Locked/Locked.css';
+import { TransitionLink as Link } from '@/components/TransitionLink';
 import { TrialUnlockedNotice } from '@/components/TrialUnlockedNotice';
+import { writeHistoryCache } from '@/lib/historyCache';
 import { EstimateDisclaimer } from '../_components/EstimateDisclaimer/EstimateDisclaimer';
 import { EstimateResultView } from '../_components/EstimateResultView/EstimateResultView';
 import { useEstimateStore } from '../_store/estimateStore';
@@ -32,7 +33,8 @@ export const TrialEstimateReport = ({ trial }: { trial: FullEstimateTrial }) => 
     setBusy(true);
     setError(null);
     try {
-      await saveEstimate(trial, user.id);
+      const { id } = await saveEstimate(trial, user.id);
+      void writeHistoryCache(user.id, id, { kind: 'estimate', input: trial.input, result: trial.result });
       setSaved(true);
     } catch {
       setError('저장하지 못했어요. 다시 시도해 주세요.');

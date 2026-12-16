@@ -25,13 +25,13 @@ export const header = style({
 
 export const title = style({
   '@media': {
-    [media.mobile]: { fontSize: '20px', lineHeight: 1.5 },
+    [media.mobile]: { fontSize: '22px', lineHeight: 1.5 },
   },
   fontSize: vars.typography.fontSize.xl,
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   margin: 0,
 });
 
@@ -43,11 +43,11 @@ export const titleHint = style({
   '@media': {
     [media.compact]: { whiteSpace: 'normal', lineHeight: 1.5 },
   },
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n400,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'nowrap',
 });
 
@@ -80,7 +80,7 @@ const tabBase = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.semiBold,
   fontFamily: vars.typography.fontFamily,
   lineHeight: '14px',
@@ -119,11 +119,11 @@ export const processSection = style({
 });
 
 export const sectionLabel = style({
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n500,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const processGrid = style({
@@ -169,7 +169,7 @@ export const detailDivider = style({
 });
 
 export const detailHint = style({
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n400,
@@ -178,11 +178,11 @@ export const detailHint = style({
 });
 
 export const detailTitle = style({
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n600,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const accordionList = style({
@@ -212,11 +212,11 @@ export const accordionHeader = style({
 });
 
 export const accordionHeaderText = style({
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   transition: 'color 0.25s ease',
 });
 
@@ -273,11 +273,11 @@ export const field = style({
 });
 
 export const fieldLabel = style({
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const buttonRow = style({
@@ -296,7 +296,7 @@ export const conditionalField = style({
 });
 
 export const infoNote = style({
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n500,
@@ -315,4 +315,14 @@ export const optionalGrid = style({
     [media.compact]: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' },
     [media.mobile]: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' },
   },
+});
+
+export const areaField = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '12px',
+  padding: '16px',
+  border: `1px solid ${vars.color.neutral.n200}`,
+  borderRadius: '12px',
+  minWidth: 0,
 });

@@ -31,20 +31,20 @@ export const pageTitle = style({
   fontSize: '30px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const pageSubtitle = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n500,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const errorText = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   color: vars.color.semantic.danger,
 });
 

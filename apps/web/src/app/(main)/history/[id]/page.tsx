@@ -5,6 +5,7 @@ import { getServerMe } from '@/api/user/server';
 import { TransitionLink } from '@/components/TransitionLink';
 import { mapApiReportToDiagnosisResult } from '../../analysis/_lib/mapApiReport';
 import { EstimateResultView } from '../../estimate/_components/EstimateResultView/EstimateResultView';
+import { HistoryCacheWriter } from '../_components/CachedHistoryDetail';
 import { DiagnosisDetailView } from '../_components/DiagnosisDetailView/DiagnosisDetailView';
 import * as styles from './page.css';
 
@@ -24,6 +25,7 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
             분석 이력
           </TransitionLink>
           <div className={styles.content}>
+            <HistoryCacheWriter id={id} data={{ kind: 'estimate', input: estimate.input, result: estimate.result }} />
             <EstimateResultView input={estimate.input} result={estimate.result} />
           </div>
         </div>
@@ -41,6 +43,10 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
             분석 이력
           </TransitionLink>
           <div className={styles.content}>
+            <HistoryCacheWriter
+              id={id}
+              data={{ kind: 'risk', result: mapApiReportToDiagnosisResult(risk.result.report, risk.created_at) }}
+            />
             <DiagnosisDetailView
               reportId={risk.id}
               result={mapApiReportToDiagnosisResult(risk.result.report, risk.created_at)}

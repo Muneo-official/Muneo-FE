@@ -7,7 +7,7 @@ export const notice = style({
   borderRadius: '10px',
   backgroundColor: vars.color.brand.primaryBg,
   fontFamily: vars.typography.fontFamily,
-  fontSize: '13px',
+  fontSize: '15px',
   color: vars.color.neutral.n700,
   lineHeight: 1.6,
 });

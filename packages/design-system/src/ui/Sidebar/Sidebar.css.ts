@@ -1,5 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
+import { motion } from '../../styles/motion';
 import { media } from '../../styles/responsive';
 import { vars } from '../../styles/tokens.css';
 
@@ -61,24 +62,48 @@ export const menuToggle = style({
 
 export const menuPanel = style({
   display: 'flex',
+  flex: 1,
+  '@media': {
+    [media.tablet]: {
+      display: 'grid',
+      gridTemplateRows: '0fr',
+      opacity: 0,
+      visibility: 'hidden',
+      transform: 'translateY(-6px)',
+      transition: `grid-template-rows ${motion.panel} ${motion.ease}, transform ${motion.panel} ${motion.ease}, opacity ${motion.normal} ease, visibility 0s linear ${motion.panel}`,
+    },
+  },
+});
+export const menuPanelOpen = style({
+  '@media': {
+    [media.tablet]: {
+      gridTemplateRows: '1fr',
+      opacity: 1,
+      visibility: 'visible',
+      transform: 'translateY(0)',
+      transitionDelay: '0s',
+    },
+  },
+});
+export const menuPanelInner = style({
+  display: 'flex',
   flexDirection: 'column',
   justifyContent: 'space-between',
   gap: '24px',
   flex: 1,
+  minHeight: 0,
   '@media': {
     [media.tablet]: {
-      display: 'none',
-      maxHeight: 'calc(100dvh - 64px)',
       overflowY: 'auto',
+      maxHeight: 'calc(100dvh - 64px)',
       overscrollBehavior: 'contain',
-      padding: '12px 16px calc(16px + env(safe-area-inset-bottom))',
-      boxShadow: '0 12px 24px rgba(0, 0, 0, 0.08)',
+      padding: '0 16px',
+      selectors: {
+        [`${menuPanelOpen} &`]: { paddingTop: '12px', paddingBottom: 'calc(16px + env(safe-area-inset-bottom))' },
+      },
+      transition: `padding ${motion.panel} ${motion.ease}`,
     },
   },
-});
-
-export const menuPanelOpen = style({
-  '@media': { [media.tablet]: { display: 'flex' } },
 });
 
 export const topSection = style({
@@ -101,7 +126,7 @@ export const tagline = style({
   display: 'block',
   width: '100%',
   fontFamily: vars.typography.fontFamily,
-  fontSize: '8px',
+  fontSize: '11px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n400,
   textAlign: 'justify',
@@ -113,7 +138,7 @@ export const tagline = style({
 export const navList = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: '6px',
+  gap: '12px',
 });
 
 export const navItemWrapper = style({
@@ -123,6 +148,8 @@ export const navItemWrapper = style({
 });
 
 export const navIndicator = style({
+  transition: `background-color ${motion.normal} ease, transform ${motion.panel} ${motion.ease}`,
+  transform: 'scaleY(0.4)',
   width: '3px',
   height: '24px',
   borderRadius: '0 2px 2px 0',
@@ -132,6 +159,7 @@ export const navIndicator = style({
 });
 
 export const navIndicatorActive = style({
+  transform: 'scaleY(1)',
   backgroundColor: vars.color.brand.primary,
 });
 
@@ -141,7 +169,7 @@ export const navItemContent = recipe({
     display: 'flex',
     alignItems: 'center',
     gap: '9px',
-    height: '40px',
+    minHeight: '52px',
     flex: 1,
     paddingLeft: '15px',
     paddingRight: '15px',
@@ -154,7 +182,7 @@ export const navItemContent = recipe({
     fontSize: vars.typography.fontSize.base,
     fontWeight: vars.typography.fontWeight.bold,
     textAlign: 'left',
-    transition: 'background-color 0.15s ease, color 0.15s ease',
+    transition: `background-color ${motion.normal} ease, color ${motion.normal} ease, transform ${motion.normal} ${motion.ease}`,
     selectors: {
       '&:hover': {
         backgroundColor: vars.color.neutral.n100,
@@ -198,7 +226,7 @@ export const userCard = style({
   alignItems: 'center',
   gap: '10px',
   backgroundColor: vars.color.neutral.nSurface,
-  height: '52px',
+  minHeight: '72px',
   width: '100%',
   paddingLeft: '12px',
   paddingRight: '12px',
@@ -210,12 +238,12 @@ export const avatar = style({
   width: '32px',
   height: '32px',
   borderRadius: '50%',
-  backgroundImage: `linear-gradient(135deg, ${vars.color.brand.primary} 0%, ${vars.color.brand.primaryLight} 100%)`,
+  backgroundColor: vars.color.brand.primaryBg,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  color: vars.color.white,
-  fontSize: vars.typography.fontSize.xs,
+  color: vars.color.brand.primary,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   flexShrink: 0,
@@ -230,7 +258,7 @@ export const userInfo = style({
 
 export const userNameStyle = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.semiBold,
   color: vars.color.neutral.n900,
   whiteSpace: 'nowrap',
@@ -240,9 +268,9 @@ export const userNameStyle = style({
 
 export const userEmailStyle = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: '11px',
+  fontSize: '12px',
   fontWeight: vars.typography.fontWeight.regular,
-  color: vars.color.neutral.n400,
+  color: vars.color.neutral.n500,
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',

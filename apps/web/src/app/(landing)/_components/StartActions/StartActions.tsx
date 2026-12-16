@@ -46,7 +46,7 @@ export const StartActions = ({ position }: { position: 'hero' | 'bottom' }) => (
       })}
     </div>
     <p id={`${position}-signup-note`} className={styles.note}>
-      로그인 없이 먼저 체험하세요. 결과 일부를 확인한 뒤, 전체 내용이 궁금할 때 로그인하면 돼요.
+      로그인 없이 먼저 체험하세요.
     </p>
   </div>
 );

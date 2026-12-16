@@ -15,6 +15,7 @@ import { loginSchema, type LoginFormValues } from '@/lib/validations/auth';
 export const useLoginForm = () => {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [destination, setDestination] = useState('/home');
   // 홈 화면 렌더가 커밋될 때까지 true로 유지된다. 리다이렉트로 로그인 화면에 되돌아와도 자동으로 풀린다.
   const [isRedirecting, startRedirect] = useTransition();
   const [isKakaoLoading, setIsKakaoLoading] = useState(false);
@@ -45,13 +46,15 @@ export const useLoginForm = () => {
       setIsSubmitting(false);
     }
     trackAuth('login', 'email');
+    const returnPath = getCurrentReturnPath();
+    setDestination(returnPath);
 
     // startViewTransition으로 감싸면 홈 렌더를 기다리는 동안 화면이 얼어붙어 진행 상태가 보이지 않는다.
     // 트랜지션으로 이동해 로그인 화면이 진행 상태를 계속 보여주다가, 홈이 준비되면 한 번에 전환되도록 한다.
     startRedirect(() => {
       // 이전 세션에서 받아 둔 (main) 영역 캐시를 비운다. 바로 이어지는 push가 이 refresh 요청을 대체한다.
       router.refresh();
-      router.replace(getCurrentReturnPath());
+      router.replace(returnPath);
     });
   });
 
@@ -74,6 +77,7 @@ export const useLoginForm = () => {
     errors,
     isLoading: isSubmitting || isRedirecting,
     isRedirecting,
+    destination,
     isKakaoLoading,
     onSubmit,
     handleKakaoLogin,

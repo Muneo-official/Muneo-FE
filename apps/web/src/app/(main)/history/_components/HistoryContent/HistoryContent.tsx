@@ -1,6 +1,7 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
+import { useViewTransitionRouter } from '@/hooks/useViewTransitionRouter';
 import {
   applyFilters,
   formatDateParam,
@@ -17,7 +18,7 @@ interface HistoryContentProps {
 }
 
 export const HistoryContent = ({ rows }: HistoryContentProps) => {
-  const router = useRouter();
+  const router = useViewTransitionRouter();
   const searchParams = useSearchParams();
 
   const typeParam = searchParams.get('type');

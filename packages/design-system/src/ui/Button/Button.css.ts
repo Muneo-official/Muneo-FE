@@ -1,11 +1,17 @@
 import { recipe } from '@vanilla-extract/recipes';
+import { motion } from '../../styles/motion';
 import { media } from '../../styles/responsive';
 import { vars } from '../../styles/tokens.css';
 import { typographyStyles } from '../../styles/typography';
 
 export const buttonRecipe = recipe({
   base: {
-    '@media': { [media.mobile]: { minHeight: '44px' } },
+    '@media': {
+      [media.mobile]: { minHeight: '44px' },
+      '(hover: hover)': {
+        selectors: { '&:hover:not(:disabled):not([aria-disabled="true"])': { transform: 'translateY(-1px)' } },
+      },
+    },
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -15,8 +21,13 @@ export const buttonRecipe = recipe({
     border: 'none',
     cursor: 'pointer',
     textDecoration: 'none',
-    transition: 'background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, filter 0.15s ease',
+    transition: `transform ${motion.normal} ${motion.ease}, background-color ${motion.normal} ease, color ${motion.normal} ease, border-color ${motion.normal} ease, box-shadow ${motion.normal} ease, filter ${motion.normal} ease`,
     selectors: {
+      '&:active:not(:disabled):not([aria-disabled="true"])': {
+        transform: 'translateY(0) scale(0.98)',
+        transitionDuration: motion.fast,
+      },
+      '&:focus-visible': { outline: `3px solid ${vars.color.brand.secondary}`, outlineOffset: '3px' },
       '&:disabled': {
         opacity: 0.5,
         cursor: 'not-allowed',

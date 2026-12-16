@@ -1,4 +1,4 @@
-import { media, vars } from '@muneo/design-system';
+import { media, motion, riseIn, vars } from '@muneo/design-system';
 import { style } from '@vanilla-extract/css';
 
 export const card = style({
@@ -27,17 +27,17 @@ export const sectionHeader = style({
 
 export const sectionTitle = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const sectionSubtitle = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   color: vars.color.neutral.n400,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const body = style({
@@ -81,16 +81,16 @@ export const dropzoneText = style({
 
 export const dropzoneMain = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   color: vars.color.neutral.n400,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const dropzoneSub = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   color: vars.color.neutral.n300,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const uploadArea = style({
@@ -106,6 +106,7 @@ export const fileList = style({
 });
 
 export const fileItem = style({
+  animation: `${riseIn} ${motion.normal} ${motion.ease} both`,
   '@media': {
     [media.mobile]: { padding: '12px', gap: '8px' },
   },
@@ -132,17 +133,17 @@ export const fileName = style({
     [media.mobile]: { whiteSpace: 'normal', overflowWrap: 'anywhere' },
   },
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   color: vars.color.semantic.info,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'nowrap',
 });
 
 export const fileSize = style({
   fontFamily: vars.typography.fontFamily,
-  fontSize: '10px',
+  fontSize: '14px',
   color: vars.color.neutral.n400,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const fileDelete = style({
@@ -150,7 +151,7 @@ export const fileDelete = style({
     [media.mobile]: { minHeight: '44px', minWidth: '44px', flexShrink: 0 },
   },
   fontFamily: vars.typography.fontFamily,
-  fontSize: '11px',
+  fontSize: '14px',
   color: vars.color.semantic.danger,
   background: 'none',
   border: 'none',

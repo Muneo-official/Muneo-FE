@@ -11,10 +11,10 @@ export const card = style({
   gap: '16px',
   '@media': { [media.mobile]: { padding: '20px 16px' } },
 });
-export const title = style({ fontSize: '20px', fontWeight: 700, lineHeight: 1.5, color: vars.color.neutral.n900 });
-export const hint = style({ fontSize: '14px', lineHeight: 1.7, color: vars.color.neutral.n600 });
+export const title = style({ fontSize: '22px', fontWeight: 700, lineHeight: 1.5, color: vars.color.neutral.n900 });
+export const hint = style({ fontSize: '16px', lineHeight: 1.7, color: vars.color.neutral.n600 });
 export const notice = style({
-  fontSize: '13px',
+  fontSize: '15px',
   lineHeight: 1.6,
   padding: '10px 14px',
   background: vars.color.neutral.n100,
@@ -35,7 +35,7 @@ export const label = style({
   display: 'flex',
   flexDirection: 'column',
   gap: '8px',
-  fontSize: '14px',
+  fontSize: '16px',
   lineHeight: 1.6,
   color: vars.color.neutral.n700,
 });
@@ -49,12 +49,12 @@ export const textarea = style({
   lineHeight: 1.7,
   resize: 'vertical',
 });
-export const error = style({ color: vars.color.semantic.danger, fontSize: '14px', lineHeight: 1.6 });
+export const error = style({ color: vars.color.semantic.danger, fontSize: '16px', lineHeight: 1.6 });
 export const conflict = style({
   display: 'flex',
   flexDirection: 'column',
   gap: '12px',
-  fontSize: '14px',
+  fontSize: '16px',
   lineHeight: 1.7,
 });
 export const comment = style({ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' });

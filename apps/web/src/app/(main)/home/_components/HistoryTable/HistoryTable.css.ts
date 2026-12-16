@@ -20,7 +20,7 @@ export const cardHeader = style({
 });
 
 export const cardTitle = style({
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n600,
@@ -35,7 +35,7 @@ export const cardTitleCount = style({
   borderRadius: '999px',
   backgroundColor: vars.color.brand.primaryBg,
   color: vars.color.brand.primary,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.semiBold,
   fontFamily: vars.typography.fontFamily,
 });
@@ -44,7 +44,7 @@ export const viewAllLink = style({
   display: 'inline-flex',
   alignItems: 'center',
   gap: '2px',
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.medium,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n400,
@@ -59,7 +59,7 @@ export const viewAllLink = style({
 
 export const table = style({
   '@media': {
-    [media.mobile]: { minWidth: '640px' },
+    [media.mobile]: { minWidth: '520px' },
   },
   width: '100%',
   borderCollapse: 'collapse',
@@ -67,7 +67,7 @@ export const table = style({
 });
 
 export const colDate = style({ width: '110px' });
-export const colType = style({ width: '130px' });
+export const colType = style({ width: '180px' });
 export const colConstruction = style({});
 export const colRisk = style({ width: '100px' });
 export const colAction = style({ width: '28px' });
@@ -79,7 +79,7 @@ export const thead = style({
 export const th = style({
   padding: '10px 12px 10px 0',
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.bold,
   color: vars.color.neutral.n400,
   textAlign: 'left',
@@ -105,7 +105,7 @@ globalStyle(`${tr}:hover td:last-child`, { opacity: 1 });
 export const td = style({
   padding: '13px 12px 13px 0',
   fontFamily: vars.typography.fontFamily,
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   color: vars.color.neutral.n700,
   verticalAlign: 'middle',
@@ -135,7 +135,7 @@ const badge = style({
   alignItems: 'center',
   padding: '3px 10px',
   borderRadius: '999px',
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.semiBold,
   whiteSpace: 'nowrap',
 });
@@ -150,7 +150,7 @@ export const riskSafe = style([
   { backgroundColor: vars.color.semantic.successBg, color: vars.color.semantic.success },
 ]);
 
-export const riskNone = style({ color: vars.color.neutral.n300, fontSize: vars.typography.fontSize.xs });
+export const riskNone = style({ color: vars.color.neutral.n300, fontSize: '14px' });
 
 export const analysisRisk = style([
   badge,
@@ -166,4 +166,19 @@ export const tableScroll = style({
   width: '100%',
   overflowX: 'auto',
   overscrollBehaviorX: 'contain',
+});
+
+export const vendor = style({
+  display: 'block',
+  fontSize: '16px',
+  fontWeight: 600,
+  whiteSpace: 'normal',
+  overflowWrap: 'anywhere',
+});
+export const context = style({
+  display: 'block',
+  marginTop: '4px',
+  color: vars.color.neutral.n500,
+  fontSize: '14px',
+  whiteSpace: 'normal',
 });

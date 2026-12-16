@@ -21,13 +21,13 @@ export const header = style({
 
 export const title = style({
   '@media': {
-    [media.mobile]: { fontSize: '20px', lineHeight: 1.5 },
+    [media.mobile]: { fontSize: '22px', lineHeight: 1.5 },
   },
   fontSize: vars.typography.fontSize.xl,
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   margin: 0,
 });
 
@@ -39,12 +39,12 @@ export const titleHint = style({
   '@media': {
     [media.compact]: { whiteSpace: 'normal', lineHeight: 1.5 },
   },
-  fontSize: vars.typography.fontSize.xs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.medium,
   fontFamily: vars.typography.fontFamily,
   color: 'rgba(79, 37, 162, 0.75)',
-  letterSpacing: '-0.12px',
-  lineHeight: 'normal',
+  letterSpacing: '-0.02em',
+  lineHeight: 1.6,
 });
 
 export const card = style({
@@ -103,19 +103,19 @@ export const fieldHeader = style({
 });
 
 export const fieldLabel = style({
-  fontSize: vars.typography.fontSize.md,
+  fontSize: '18px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n900,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const fieldHint = style({
-  fontSize: vars.typography.fontSize.xxs,
+  fontSize: '14px',
   fontWeight: vars.typography.fontWeight.regular,
   fontFamily: vars.typography.fontFamily,
   color: vars.color.neutral.n400,
-  lineHeight: 'normal',
+  lineHeight: 1.6,
 });
 
 export const buttonRow = style({
@@ -143,13 +143,13 @@ export const areaInput = style({
 
 export const areaInputNumber = style({
   '@media': {
-    [media.mobile]: { fontSize: '16px' },
+    [media.mobile]: { fontSize: '18px' },
   },
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: 'rgba(10, 10, 10, 0.5)',
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   border: 'none',
   outline: 'none',
   textAlign: 'right',
@@ -158,11 +158,11 @@ export const areaInputNumber = style({
 });
 
 export const areaUnit = style({
-  fontSize: vars.typography.fontSize.sm,
+  fontSize: '16px',
   fontWeight: vars.typography.fontWeight.bold,
   fontFamily: vars.typography.fontFamily,
   color: 'rgba(10, 10, 10, 0.5)',
-  lineHeight: 'normal',
+  lineHeight: 1.6,
   whiteSpace: 'nowrap',
   flexShrink: 0,
 });

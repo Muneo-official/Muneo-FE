@@ -1,5 +1,6 @@
 'use client';
 
+import { enterMotion } from '@muneo/design-system';
 import { AnalysisLoadingScreen } from './_components/AnalysisLoadingScreen/AnalysisLoadingScreen';
 import { DiagnosisReport } from './_components/DiagnosisReport/DiagnosisReport';
 import { InputForm } from './_components/InputForm/InputForm';
@@ -46,7 +47,9 @@ const AnalysisPage = () => {
             {error} 입력한 내용을 확인하고 다시 진단해 주세요.
           </p>
         )}
-        {view === 'input' ? <InputView /> : <DiagnosisReport />}
+        <div key={view} className={enterMotion}>
+          {view === 'input' ? <InputView /> : <DiagnosisReport />}
+        </div>
       </div>
     </div>
   );

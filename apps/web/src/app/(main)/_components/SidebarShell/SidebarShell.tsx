@@ -4,6 +4,7 @@ import { Sidebar, type SidebarNavId } from '@muneo/design-system';
 import { usePathname, useRouter } from 'next/navigation';
 import { logout } from '@/api/user';
 import { useViewTransitionRouter } from '@/hooks/useViewTransitionRouter';
+import { clearHistoryCache } from '@/lib/historyCache';
 import { type AuthUser } from '@/types/auth';
 
 interface SidebarShellProps {
@@ -38,6 +39,7 @@ export const SidebarShell = ({ className, user }: SidebarShellProps) => {
     } catch (err) {
       console.error('로그아웃 API 오류:', err);
     }
+    await clearHistoryCache();
     router.refresh();
     window.location.href = '/';
   };

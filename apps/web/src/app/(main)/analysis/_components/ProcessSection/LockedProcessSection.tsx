@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { type DiagnosisStatus } from '@/api/analyze';
 import { type AnalysisPreviewSection } from '@/api/trial';
 import { LockedArea, LockIcon } from '@/components/Locked/Locked';
+import { Collapsible } from '@/components/Motion/Collapsible';
+import { IssueCounts } from './IssueCounts';
 import { DiagnosisItemPlaceholder } from '../DiagnosisItem/DiagnosisItem';
 import * as styles from './ProcessSection.css';
 
@@ -28,8 +30,7 @@ interface LockedProcessSectionProps {
 }
 
 export const LockedProcessSection = ({ section, loginHref }: LockedProcessSectionProps) => {
-  const [open, setOpen] = useState(true);
-  const issueCount = section.counts.누락 + section.counts.중복 + section.counts.불분명;
+  const [open, setOpen] = useState(false);
 
   return (
     <div className={styles.section}>
@@ -39,21 +40,19 @@ export const LockedProcessSection = ({ section, loginHref }: LockedProcessSectio
         className={styles.sectionHeader}
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
+        aria-controls={`process-body-${section.id}`}
       >
         <span className={`${styles.chevron}${open ? '' : ` ${styles.chevronClosed}`}`}>
           <CaretDownIcon width={14} height={14} />
         </span>
         <span className={styles.sectionName}>{section.display_name}</span>
+        <IssueCounts counts={section.counts} />
         <span className={styles.lockedMeta}>
           <LockIcon size={12} />
-          {issueCount > 0 ? `확인 필요 ${issueCount}건` : `${section.itemCount}개 항목`}
+          로그인 후 보기
         </span>
       </button>
-      <div
-        inert={!open}
-        aria-hidden={!open}
-        className={`${styles.collapseWrapper}${open ? '' : ` ${styles.collapseWrapperClosed}`}`}
-      >
+      <Collapsible id={`process-body-${section.id}`} open={open}>
         <div className={styles.itemList}>
           <LockedArea href={loginHref} label={`로그인하고 ${section.display_name} 진단 보기`}>
             <div className={styles.lockedItems}>
@@ -63,7 +62,7 @@ export const LockedProcessSection = ({ section, loginHref }: LockedProcessSectio
             </div>
           </LockedArea>
         </div>
-      </div>
+      </Collapsible>
       <div className={styles.divider} />
     </div>
   );
