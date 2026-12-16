@@ -100,16 +100,18 @@ test('320px에서 견적 입력과 공정 선택 후 결과까지 진행한다',
   await expectNoHorizontalOverflow(page);
 });
 
-test('모바일 이력 표는 표 안에서 스크롤하고 날짜 필터를 열 수 있다', async ({ page }) => {
+test('모바일 이력은 가로 스크롤 없이 업체명과 상태를 표시하고 날짜 필터를 열 수 있다', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto('/history');
   const table = page.getByRole('region', { name: '분석 이력 목록' });
   await expect(table).toBeVisible();
-  expect(await table.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-  await table.evaluate((element) => {
-    element.scrollLeft = element.scrollWidth;
-  });
-  expect(await table.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  const row = table.getByRole('button').filter({ hasText: 'A업체' });
+  await expect(row.getByText('A업체', { exact: true })).toBeVisible();
+  await expect(row.getByText('완료', { exact: true })).toBeVisible();
+  expect(await table.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  expect(
+    await row.locator('td:visible').evaluateAll((cells) => cells.every((cell) => cell.scrollWidth <= cell.clientWidth))
+  ).toBe(true);
   await page.locator('button[aria-haspopup="dialog"]').click();
   await expect(page.getByRole('dialog', { name: '날짜 선택' })).toBeVisible();
   await expectNoHorizontalOverflow(page);

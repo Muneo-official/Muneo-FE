@@ -19,11 +19,14 @@ test.describe('Analysis — authenticated', () => {
 
   test('초기화 버튼이 업로드 파일 목록을 비운다', async ({ page }) => {
     await page.goto('/analysis');
-    // file input 발견을 위해 hidden input을 직접 셀렉트
-    const fileInput = page.locator('input[type="file"]');
-    await fileInput.setInputFiles([
-      { name: 'sample.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 test') },
-    ]);
+    const chooserPromise = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: '견적서 파일 업로드', exact: true }).click();
+    const chooser = await chooserPromise;
+    await chooser.setFiles({
+      name: 'sample.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('%PDF-1.4 test'),
+    });
     await expect(page.getByText('sample.pdf')).toBeVisible();
     await page.getByRole('button', { name: /초기화/ }).click();
     await expect(page.getByText('sample.pdf')).not.toBeVisible();
