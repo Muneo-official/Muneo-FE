@@ -1,5 +1,6 @@
 import { media, vars } from '@muneo/design-system';
 import { style } from '@vanilla-extract/css';
+import * as mobile from '../../../_components/mobileHistory.css';
 
 export const card = style({
   '@media': {
@@ -12,14 +13,14 @@ export const card = style({
   width: '100%',
 });
 
-export const table = style({
-  '@media': {
-    [media.mobile]: { minWidth: '640px' },
+export const table = style([
+  mobile.mobileHistory,
+  {
+    width: '100%',
+    borderCollapse: 'collapse',
+    tableLayout: 'fixed',
   },
-  width: '100%',
-  borderCollapse: 'collapse',
-  tableLayout: 'fixed',
-});
+]);
 
 export const colId = style({ width: '6%' });
 export const colDate = style({ width: '12%' });
@@ -70,8 +71,20 @@ export const td = style({
   whiteSpace: 'nowrap',
 });
 
+export const tdId = style([td, { '@media': { [media.mobile]: { display: 'none' } } }]);
+export const tdDate = style([td, mobile.mobileDate]);
+export const tdVendor = style([td, mobile.mobileVendor]);
+export const tdStatus = style([td, mobile.mobileAction]);
+export const tdRisk = style([td, { '@media': { [media.mobile]: { gridColumn: '1 / -1' } } }]);
+export const riskList = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '2px',
+  '@media': { [media.mobile]: { flexDirection: 'row', flexWrap: 'wrap', gap: '6px 12px' } },
+});
 export const tdAnalysisType = style([
   td,
+  mobile.mobileType,
   {
     fontSize: '14px',
     fontWeight: vars.typography.fontWeight.semiBold,
@@ -81,12 +94,13 @@ export const tdAnalysisType = style([
 
 export const riskDanger = style({ color: '#ef4444', fontSize: '14px' });
 export const riskWarning = style({ color: '#f59e0b', fontSize: '14px' });
-export const riskNone = style({ color: '#9ca3af' });
+export const riskNone = style({ color: '#9ca3af', '@media': { [media.mobile]: { display: 'none' } } });
 export const statusComplete = style({ color: '#10b981' });
 export const statusInProgress = style({ color: '#f59e0b' });
 export const statusPending = style({ color: '#9ca3af' });
 
 export const emptyRow = style({
+  '@media': { [media.mobile]: { display: 'block' } },
   textAlign: 'center',
   padding: '48px 0',
   fontFamily: vars.typography.fontFamily,

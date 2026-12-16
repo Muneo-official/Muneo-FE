@@ -141,6 +141,14 @@ test('랜딩 예시와 업체명 중심 이력을 표시한다', async ({ page }
     await expect(page.getByText('A업체', { exact: true })).toBeVisible();
     await expect(page.getByText('직접 만든 가견적', { exact: true })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`${path.slice(1)}-desktop.png`), fullPage: true });
+    const history = page.getByRole('region', { name: '분석 이력 목록' });
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => history.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await expect(history.getByText('A업체', { exact: true })).toBeVisible();
+      await history.screenshot({ path: testInfo.outputPath(`${path.slice(1)}-${width}.png`) });
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
   }
 });
 

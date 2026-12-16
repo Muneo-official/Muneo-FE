@@ -1,5 +1,6 @@
 import { media, vars } from '@muneo/design-system';
 import { globalStyle, style } from '@vanilla-extract/css';
+import * as mobile from '../../../_components/mobileHistory.css';
 
 export const card = style({
   '@media': {
@@ -57,14 +58,14 @@ export const viewAllLink = style({
   },
 });
 
-export const table = style({
-  '@media': {
-    [media.mobile]: { minWidth: '520px' },
+export const table = style([
+  mobile.mobileHistory,
+  {
+    width: '100%',
+    borderCollapse: 'collapse',
+    tableLayout: 'fixed',
   },
-  width: '100%',
-  borderCollapse: 'collapse',
-  tableLayout: 'fixed',
-});
+]);
 
 export const colDate = style({ width: '110px' });
 export const colType = style({ width: '180px' });
@@ -114,15 +115,21 @@ export const td = style({
   whiteSpace: 'nowrap',
 });
 
-export const tdDate = style([td, { fontWeight: vars.typography.fontWeight.medium, color: vars.color.neutral.n500 }]);
-export const tdType = style([td]);
-export const tdConstruction = style([td]);
+export const tdDate = style([
+  td,
+  mobile.mobileDate,
+  { fontWeight: vars.typography.fontWeight.medium, color: vars.color.neutral.n500 },
+]);
+export const tdType = style([td, mobile.mobileType]);
+export const tdConstruction = style([td, mobile.mobileVendor]);
 export const tdRisk = style([td]);
 
 export const tdAction = style([
   td,
+  mobile.mobileAction,
   {
     opacity: 0,
+    '@media': { [media.mobile]: { opacity: 1 } },
     transition: 'opacity 0.1s ease',
     color: vars.color.neutral.n300,
     textAlign: 'right',

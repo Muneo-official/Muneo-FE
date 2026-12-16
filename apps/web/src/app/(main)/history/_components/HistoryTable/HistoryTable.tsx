@@ -24,7 +24,7 @@ const RiskCell = ({ risk }: { risk: RiskStatus }) => {
     return <span className={styles.riskNone}>—</span>;
   }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+    <div className={styles.riskList}>
       {risk.missing > 0 && <span className={styles.riskDanger}>누락 {risk.missing}건</span>}
       {(risk.duplicate ?? 0) > 0 && <span className={styles.riskDuplicate}>중복 {risk.duplicate}건</span>}
       {risk.unclear > 0 && <span className={styles.riskWarning}>불분명 {risk.unclear}건</span>}
@@ -76,22 +76,22 @@ export const HistoryTable = ({ rows, onRowClick }: HistoryTableProps) => {
                     }
                   }}
                 >
-                  <td className={styles.td}>{idx + 1}</td>
-                  <td className={styles.td}>{row.date}</td>
+                  <td className={styles.tdId}>{idx + 1}</td>
+                  <td className={styles.tdDate}>{row.date}</td>
                   <td className={styles.tdAnalysisType}>
                     <AnalysisTypeBadge label={row.analysisType} />
                   </td>
-                  <td className={styles.td}>
+                  <td className={styles.tdVendor}>
                     <span className={styles.vendor}>
                       {row.vendor?.trim() ||
                         (row.analysisType === '가견적서 생성' ? '직접 만든 가견적' : '업체명 미입력')}
                     </span>
                     <span className={styles.context}>{row.constructionType}</span>
                   </td>
-                  <td className={styles.td}>
+                  <td className={styles.tdRisk}>
                     <RiskCell risk={row.risk} />
                   </td>
-                  <td className={styles.td}>
+                  <td className={styles.tdStatus}>
                     <span className={getStatusClass(row.status)}>{row.status}</span>
                   </td>
                 </tr>
