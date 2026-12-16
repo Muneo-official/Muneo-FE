@@ -18,7 +18,8 @@ permissions:
 jobs:
   e2e:
     name: E2E Test
-    runs-on: ubuntu-latest
+    # 프로젝트의 Playwright 1.59는 Ubuntu 26.04용 Chromium 설치를 지원하지 않는다.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout code

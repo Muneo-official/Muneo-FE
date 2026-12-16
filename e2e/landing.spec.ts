@@ -5,6 +5,35 @@ const expect = baseExpect.configure({ timeout: 30_000 });
 test.setTimeout(90_000);
 
 test.describe('Landing page', () => {
+  for (const location of ['본문 맨 앞', '메타데이터 뒤']) {
+    test(`확장 위젯이 ${location}에 있어도 하이드레이션과 로그인 팝업이 정상 동작한다`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.on('console', (message) => {
+        if (message.type() === 'error' && /hydrat/i.test(message.text())) errors.push(message.text());
+      });
+      await page.addInitScript((position) => {
+        const observer = new MutationObserver(() => {
+          if (!document.body || document.body.children.length < 2) return;
+          observer.disconnect();
+          const widget = document.createElement('div');
+          widget.id = 'open-incognito-widget';
+          widget.setAttribute('role', 'button');
+          widget.setAttribute('aria-label', '현재 탭을 시크릿 모드에서 열기');
+          widget.tabIndex = 0;
+          if (position === '본문 맨 앞') document.body.prepend(widget);
+          else document.body.firstElementChild?.after(widget);
+        });
+        observer.observe(document, { childList: true, subtree: true });
+      }, location);
+      await page.goto('/');
+      await page.getByRole('link', { name: '로그인', exact: true }).click();
+      await expect(page.getByRole('dialog').getByPlaceholder('name@example.com')).toBeVisible();
+      await expect(page.locator('body > #open-incognito-widget')).toHaveCount(1);
+      expect(errors).toEqual([]);
+    });
+  }
+
   test('비로그인 상태에서 랜딩 페이지 주요 섹션이 렌더링된다', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/문어/);
@@ -43,7 +72,7 @@ test('전체 로그인 페이지에서도 회원가입 전환 시 목적지가 �
 
 test('진단 예시는 가입 없이 열리고 실제 이용은 체험으로 연결된다', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: '가입 없이 결과 예시 보기' }).click();
+  await page.getByRole('link', { name: '진단 보고서 전체 보기', exact: true }).click();
   await expect(page).toHaveURL('/preview/diagnosis');
   await expect(page.getByText('진단 결과 예시 · 실제 고객 자료가 아닙니다')).toBeVisible();
   await page.getByRole('link', { name: '무료로 진단하기' }).click();
